@@ -36,9 +36,10 @@ python3 patch/apply_patch_v4.py src || fail "apply patch v4"
 python3 patch/apply_patch_v4b.py src || fail "apply patch v4b"
 python3 patch/apply_patch_v5.py src || fail "apply patch v5"
 python3 patch/apply_patch_v6.py src || fail "apply patch v6"
-python3 -c "p='patch/apply_patch_v7.py'; s=open(p).read(); open(p,'w').write(s.replace('wxCVBEPCF6IahVCaGXrQtU04wPxO2UDLrx','wxAVBEPCF6IahVCaGXrQtU04wPxO2UDLrx'))"
+python3 -c "p='patch/apply_patch_v7.py'; s=open(p).read(); open(p,'w').write(s.replace('wxCVBEPCF6IahVCaGXrQtU04wPxO2UDLrx','wxAVBEPCF6IahVCaGXrQtU04wPxO2UDLr'))"
 python3 patch/apply_patch_v7.py src || fail "apply patch v7"
 python3 patch/apply_patch_v8.py src || fail "apply patch v8"
+python3 patch/apply_patch_v9.py src || fail "apply patch v9"
 
 echo "== fonts =="
 mkdir -p fonts
@@ -94,7 +95,7 @@ echo "== release =="
 TAG="font-oneclick-latest"
 gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
 gh release create "$TAG" "$OUT" dist/SHA256.txt \
-  --title "Cyanide Font One-Click (${VERSION}) — 进度显示与大字体转换优化" \
-  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title, iPad12,1/12,2 routed to A13 Legacy SpringBoard session, iOS 18+ hvgl PingFangUI.ttc replaced with a rebuilt multi-face TTC, dedicated one-click log included in export, real per-target one-tap progress, faster shared-table checksums, compact glyph IDs for large fonts, fixed small-log export tail. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA." || fail "release failed"
+  --title "Cyanide Font One-Click (${VERSION}) — iPad 9 跳过 SpringBoard 会话修复崩溃" \
+  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title, iPad12,1/12,2 routed to A13 Legacy SpringBoard session, iOS 18+ hvgl PingFangUI.ttc replaced with a rebuilt multi-face TTC, dedicated one-click log included in export, real per-target one-tap progress, faster shared-table checksums, compact glyph IDs for large fonts, fixed small-log export tail, iPad 9 font tool now runs kernel-only (no SpringBoard RemoteCall session) and skips remote process restart; WebKit respring reloads fonts. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA." || fail "release failed"
 echo "DONE $OUT"
 commit_log
