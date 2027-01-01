@@ -48,13 +48,14 @@ shasum -a 256 fonts/xiaoke-nailao.ttf
 
 echo "== font merge tests =="
 xcrun clang -fobjc-arc -fmodules -I src/Cyanide/tweaks src/Cyanide/tweaks/font_merge.m tests/fontmerge_test.m -framework Foundation -o "$RUNNER_TEMP/fontmerge_test" || fail "fontmerge test compile"
-python3 -m pip install --quiet --disable-pip-version-check fonttools || fail "pip fonttools"
+python3 -m venv "$RUNNER_TEMP/ftenv" || fail "venv"
+"$RUNNER_TEMP/ftenv/bin/pip" install --quiet --disable-pip-version-check fonttools || fail "pip fonttools"
 TESTED=0
 for TF in /System/Library/Fonts/SFNS.ttf /System/Library/Fonts/SFNSMono.ttf /System/Library/Fonts/PingFang.ttc /System/Library/Fonts/Supplemental/Songti.ttc /System/Library/Fonts/Helvetica.ttc /System/Library/Fonts/Menlo.ttc; do
   [ -f "$TF" ] || continue
   echo "-- test target $TF"
   "$RUNNER_TEMP/fontmerge_test" "$TF" fonts/xiaoke-nailao.ttf "$RUNNER_TEMP/merged_test.bin" || fail "fontmerge $TF"
-  python3 tests/validate.py "$TF" fonts/xiaoke-nailao.ttf "$RUNNER_TEMP/merged_test.bin" || fail "validate $TF"
+  "$RUNNER_TEMP/ftenv/bin/python" tests/validate.py "$TF" fonts/xiaoke-nailao.ttf "$RUNNER_TEMP/merged_test.bin" || fail "validate $TF"
   TESTED=$((TESTED + 1))
 done
 echo "tested targets: $TESTED"
