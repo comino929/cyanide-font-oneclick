@@ -5,8 +5,8 @@ Build version 17F113
 == fetch upstream ==
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 11.2M    0 11.2M    0     0  8502k      0 --:--:--  0:00:01 --:--:-- 11.6M100 36.3M    0 36.3M    0     0  16.1M      0 --:--:--  0:00:02 --:--:-- 19.5M
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 8547k    0 8547k    0     0  7522k      0 --:--:--  0:00:01 --:--:-- 7522k100 36.0M    0 36.0M    0     0  17.1M      0 --:--:--  0:00:02 --:--:-- 28.6M100 36.3M    0 36.3M    0     0  17.0M      0 --:--:--  0:00:02 --:--:-- 28.1M
 == apply patches ==
 patched Cyanide/tweaks/font_overwrite.h
 patched Cyanide/tweaks/font_overwrite.m
@@ -73,17 +73,17 @@ patching file 'Cyanide/SettingsViewController.h'
 patching file 'Cyanide/SettingsViewController.m'
 patching file 'Cyanide/tweaks/font_overwrite.h'
 patching file 'Cyanide/tweaks/font_overwrite.m'
-v18 done
+v19 done
 == fonts ==
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      2      0  0:00:01 --:--:--  0:00:01     2
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0100 4603k  100 4603k    0     0  3092k      0  0:00:01  0:00:01 --:--:-- 11.8M
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      2      0  0:00:01 --:--:--  0:00:01     2
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 4603k  100 4603k    0     0  3011k      0  0:00:01  0:00:01 --:--:-- 7855k
 1e9bb17c77d96bf0b141f2e53ba69c602cd5120230c158ea1c38779253b31d97  fonts/xiaoke-nailao.ttf
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      4      0 --:--:-- --:--:-- --:--:--     4
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 10.1M  100 10.1M    0     0  9628k      0  0:00:01  0:00:01 --:--:-- 17.4M
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      5      0 --:--:-- --:--:-- --:--:--     5100     2  100     2    0     0      5      0 --:--:-- --:--:-- --:--:--     5
+ 25 10.1M   25 2656k    0     0  2158k      0  0:00:04  0:00:01  0:00:03 2158k100 10.1M  100 10.1M    0     0  5869k      0  0:00:01  0:00:01 --:--:-- 14.1M
 f0e84eb5eba38aa9b9af5f4fd8f15828af3aed3febbdc7cdc2c5eaf9cab3c4d9  fonts/fallback-cn.ttf
 == font merge tests ==
 -- test target /System/Library/Fonts/SFNS.ttf
@@ -242,6 +242,10 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/cylinder_lua/lvm.c,line=1451,col=9::variable 'n2' may be uninitialized when used here [-Wconditional-uninitialized]
  1451 |         op_arithK(L, l_addi, luai_numadd);
       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[[36mCyanide[0m] [1mCompiling[0m ltable.c
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/cylinder_lua/ltable.c,line=177,col=47::variable 'ni' may be uninitialized when used here [-Wconditional-uninitialized]
+  177 |     unsigned int u = cast_uint(i) + cast_uint(ni);
+      |                                               ^~
 [[36mCyanide[0m] [1mCompiling[0m preference_switches.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../utils/file_access.h,line=19,col=33::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    19 | BOOL file_access_opens(NSString *path);
@@ -261,10 +265,6 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../utils/file_access.h,line=29,col=21::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    29 | NSArray<NSString *> *file_access_known_children(NSString *path);
       |                     ^
-[[36mCyanide[0m] [1mCompiling[0m ltable.c
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/cylinder_lua/ltable.c,line=177,col=47::variable 'ni' may be uninitialized when used here [-Wconditional-uninitialized]
-  177 |     unsigned int u = cast_uint(i) + cast_uint(ni);
-      |                                               ^~
 [[36mCyanide[0m] [1mCompiling[0m lock_duration.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../utils/file_access.h,line=19,col=33::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    19 | BOOL file_access_opens(NSString *path);
@@ -1406,18 +1406,18 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/kexploit/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    71 | NSString *log_inapp_buffer_snapshot(void);
       |          ^
-[[36mCyanide[0m] [1mCompiling[0m killallapps.m
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   16 | - (void)showFileText:(NSString *)text;
-      |                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   71 | NSString *log_inapp_buffer_snapshot(void);
-      |          ^
 [[36mCyanide[0m] [1mCompiling[0m kernel_session.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/kexploit/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    16 | - (void)showFileText:(NSString *)text;
       |                                ^
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/kexploit/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   71 | NSString *log_inapp_buffer_snapshot(void);
+      |          ^
+[[36mCyanide[0m] [1mCompiling[0m killallapps.m
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   16 | - (void)showFileText:(NSString *)text;
+      |                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    71 | NSString *log_inapp_buffer_snapshot(void);
       |          ^
 [[36mCyanide[0m] [1mCompiling[0m ios27_availability.m
@@ -1713,8 +1713,8 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    71 | NSString *log_inapp_buffer_snapshot(void);
       |          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/font_overwrite.m,line=546,col=94::values of type 'NSInteger' should not be used as format arguments; add an explicit cast to 'long' instead [-Wformat]
-  546 |         NSString *step = [NSString stringWithFormat:@"%@（%ld/%d）", title, (long)(t + 1), FontOWTargetCount];
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/font_overwrite.m,line=584,col=94::values of type 'NSInteger' should not be used as format arguments; add an explicit cast to 'long' instead [-Wformat]
+  584 |         NSString *step = [NSString stringWithFormat:@"%@（%ld/%d）", title, (long)(t + 1), FontOWTargetCount];
       |                                                               ~~                           ^~~~~~~~~~~~~~~~~
 [[36mCyanide[0m] [1mCompiling[0m font_merge.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/font_merge.m,line=354,col=52::implicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'uint32_t' (aka 'unsigned int') [-Wshorten-64-to-32]
@@ -1841,8 +1841,8 @@ Version: 3.2.1
  11430 |             returnedEarly = part < RCDuoHoldReleaseSeconds / 2.0;
        |                                    ~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_milestone.m,line=11456,col=28::comparison of floating-point type 'double' with enumeration type 'enum (unnamed at /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_milestone.m:1798:1)' [-Wenum-float-conversion]
- 11456 |     if (RCDuoHeldSeconds() < RCDuoHoldLimitSeconds) r
-eturn YES;
+ 11456 |     if (RCDuoHeldSeconds() < RCDuoHoldLimitSe
+conds) return YES;
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_milestone.m,line=11500,col=26::comparison of floating-point type 'double' with enumeration type 'enum (unnamed at /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_milestone.m:1798:1)' [-Wenum-float-conversion]
  11500 |     if (release->retryAt <= RCDuoHoldBudgetSeconds) return RCDuoHoldBudgetSeconds;
        |         ~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~
@@ -2701,6 +2701,238 @@ eturn YES;
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=524,col=52::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
   524 | + (NSArray<NSDictionary<NSString *, NSString *> *> *)settingsSummaryForSection:(NSInteger)section;
       |                                                    ^
+[[36mCyanide[0m] [1mCompiling[0m SourcesViewController.m
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=64,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   64 | extern NSString * const kSettingsFileBrowserShowHidden;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=346,col=58::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  346 | void settings_best_effort_termination_cleanup(const char *reason);
+      |                                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=357,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  357 | extern NSString * const kSettingsFullExploitRequiredMessage;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=359,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  359 | extern NSString * const kSettingsLocationServicesLinksEnabled;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=361,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  361 | extern NSString * const kSettingsPowerLinksEnabled;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=363,col=76::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  363 |                                       void (^completion)(BOOL ok, NSString *message));
+      |                                                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=363,col=45::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  363 |                                       void (^completion)(BOOL ok, NSString *message));
+      |                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=369,col=92::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  369 |                                                       void (^completion)(BOOL ok, NSString *message));
+      |                                                                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=369,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  369 |                                                       void (^completion)(BOOL ok, NSString *message));
+      |                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=374,col=53::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  374 | void settings_run_exploit_with_log(UIViewController *presenter, void (^completion)(BOOL ready));
+      |                                                     ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=374,col=71::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  374 | void settings_run_exploit_with_log(UIViewController *presenter, void (^completion)(BOOL ready));
+      |                                                                       ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=380,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  380 | extern NSString * const kSettingsNoKernelAccessHint;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=382,col=57::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  382 | BOOL settings_tool_exploit_was_offered(UIViewController *tool);
+      |                                                         ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=386,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  386 | void settings_springboard_tool_async(const char *tag, BOOL (^work)(void),
+      |                                                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=386,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  386 | void settings_springboard_tool_async(const char *tag, BOOL (^work)(void),
+      |                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=387,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  387 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=387,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  387 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=391,col=42::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  391 | void settings_font_tool_async(const char *tag, BOOL (^work)(void),
+      |                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=391,col=54::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  391 | void settings_font_tool_async(const char *tag, BOOL (^work)(void),
+      |                                                      ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=392,col=68::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  392 |                               void (^completion)(BOOL ok, NSString *message));
+      |                                                                    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=392,col=37::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  392 |                               void (^completion)(BOOL ok, NSString *message));
+      |                                     ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=398,col=51::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
+      |                                                   ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=398,col=70::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
+      |                                                                      ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=398,col=91::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
+      |                                                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=399,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  399 |                                  void (^retry)(void));
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=405,col=58::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  405 | void settings_ensure_explicit_krw_async(UIViewController *presenter,
+      |                                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=406,col=50::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  406 |                                         NSString *toolName,
+      |                                                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=407,col=47::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  407 |                                         void (^completion)(BOOL ready));
+      |                                               ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=412,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
+      |                                                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=412,col=77::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
+      |                                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=412,col=78::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
+      |                                                                              ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=412,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
+      |                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=413,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  413 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=413,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  413 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=414,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  414 | void settings_kernel_file_tool_async(const char *tag, BOOL allowFullExploit,
+      |                                                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=415,col=60::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  415 |                                      BOOL (^work)(NSString **message),
+      |                                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=415,col=61::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  415 |                                      BOOL (^work)(NSString **message),
+      |                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=415,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  415 |                                      BOOL (^work)(NSString **message),
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=416,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  416 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=416,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  416 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=423,col=66::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
+      |                                                                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=423,col=90::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
+      |                                                                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=424,col=62::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  424 |                                                     NSString *message));
+      |                                                              ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=423,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=425,col=72::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  425 | void settings_daemons_apply_async(NSDictionary<NSString *, NSNumber *> *changes, BOOL allowFullExploit,
+      |                                                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=426,col=72::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  426 |                                   void (^completion)(BOOL ok, NSString *message));
+      |                                                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=426,col=41::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  426 |                                   void (^completion)(BOOL ok, NSString *message));
+      |                                         ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=428,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  428 | UIViewController *settings_make_daemons_viewer(void);
+      |                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=430,col=14::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  430 | NSDictionary *settings_kernel_access_status(void);
+      |              ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=435,col=66::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
+      |                                                                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=435,col=85::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
+      |                                                                                     ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=435,col=103::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
+      |                                                                                                       ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=435,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=436,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  436 | UIViewController *settings_make_system_info_viewer(void);
+      |                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=440,col=19::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  440 | NSSet<NSString *> *settings_running_process_names(void);
+      |                   ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=444,col=19::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  444 | NSSet<NSString *> *settings_active_process_names(void);
+      |                   ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=446,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  446 | UIViewController *settings_make_cleaner_viewer(void);
+      |                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=457,col=64::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  457 | typedef void (^SettingsProgressBlock)(float fraction, NSString *step, NSTimeInterval animateOver, int target);
+      |                                                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=462,col=64::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  462 | void settings_power_action_async(BOOL reboot, UIViewController *host,
+      |                                                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=463,col=34::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  463 |                                  SettingsProgressBlock progress,
+      |                                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=464,col=71::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  464 |                                  void (^completion)(BOOL ok, NSString *message));
+      |                                                                       ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=464,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  464 |                                  void (^completion)(BOOL ok, NSString *message));
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=468,col=36::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  468 | void settings_carplay_unlock_async(SettingsProgressBlock progress,
+      |                                    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=469,col=73::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  469 |                                    void (^completion)(BOOL ok, NSString *message));
+      |                                                                         ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=469,col=42::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  469 |                                    void (^completion)(BOOL ok, NSString *message));
+      |                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=479,col=43::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  479 |                                           SettingsProgressBlock progress,
+      |                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=480,col=80::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  480 |                                           void (^completion)(BOOL ok, NSString *message,
+      |                                                                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=480,col=49::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  480 |                                           void (^completion)(BOOL ok, NSString *message,
+      |                                                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=489,col=59::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  489 | NSInteger settings_location_services_take_origin(NSString **bundleID);
+      |                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=489,col=60::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  489 | NSInteger settings_location_services_take_origin(NSString **bundleID);
+      |                                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=495,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  495 | - (instancetype)initWithUnderlyingSection:(NSInteger)underlyingSection
+      |    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=497,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  497 | - (instancetype)initWithStyle:(UITableViewStyle)style NS_UNAVAILABLE;
+      |    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=498,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  498 | - (instancetype)initWithCoder:(NSCoder *)coder;
+      |    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=498,col=40::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  498 | - (instancetype)initWithCoder:(NSCoder *)coder;
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=499,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  499 | - (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil NS_UNAVAILABLE;
+      |    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=524,col=52::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  524 | + (NSArray<NSDictionary<NSString *, NSString *> *> *)settingsSummaryForSection:(NSInteger)section;
+      |                                                    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../tweaks/QuickLoader.h,line=11,col=34::a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   11 | bool quickloader_apply_in_session();
+      |                                  ^
 [[36mCyanide[0m] [1mCompiling[0m SystemInfoViewController.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=64,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    64 | extern NSString * const kSettingsFileBrowserShowHidden;
@@ -2948,238 +3180,6 @@ eturn YES;
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/utils/file_access.h,line=29,col=21::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    29 | NSArray<NSString *> *file_access_known_children(NSString *path);
       |                     ^
-[[36mCyanide[0m] [1mCompiling[0m SourcesViewController.m
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=64,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   64 | extern NSString * const kSettingsFileBrowserShowHidden;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=346,col=58::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  346 | void settings_best_effort_termination_cleanup(const char *reason);
-      |                                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=357,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  357 | extern NSString * const kSettingsFullExploitRequiredMessage;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=359,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  359 | extern NSString * const kSettingsLocationServicesLinksEnabled;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=361,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  361 | extern NSString * const kSettingsPowerLinksEnabled;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=363,col=76::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  363 |                                       void (^completion)(BOOL ok, NSString *message));
-      |                                                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=363,col=45::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  363 |                                       void (^completion)(BOOL ok, NSString *message));
-      |                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=369,col=92::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  369 |                                                       void (^completion)(BOOL ok, NSString *message));
-      |                                                                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=369,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  369 |                                                       void (^completion)(BOOL ok, NSString *message));
-      |                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=374,col=53::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  374 | void settings_run_exploit_with_log(UIViewController *presenter, void (^completion)(BOOL ready));
-      |                                                     ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=374,col=71::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  374 | void settings_run_exploit_with_log(UIViewController *presenter, void (^completion)(BOOL ready));
-      |                                                                       ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=380,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  380 | extern NSString * const kSettingsNoKernelAccessHint;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=382,col=57::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  382 | BOOL settings_tool_exploit_was_offered(UIViewController *tool);
-      |                                                         ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=386,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  386 | void settings_springboard_tool_async(const char *tag, BOOL (^work)(void),
-      |                                                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=386,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  386 | void settings_springboard_tool_async(const char *tag, BOOL (^work)(void),
-      |                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=387,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  387 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=387,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  387 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=391,col=42::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  391 | void settings_font_tool_async(const char *tag, BOOL (^work)(void),
-      |                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=391,col=54::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  391 | void settings_font_tool_async(const char *tag, BOOL (^work)(void),
-      |                                                      ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=392,col=68::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  392 |                               void (^completion)(BOOL ok, NSString *message));
-      |                                                                    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=392,col=37::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  392 |                               void (^completion)(BOOL ok, NSString *message));
-      |                                     ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=398,col=51::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
-      |                                                   ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=398,col=70::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
-      |                                                                      ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=398,col=91::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
-      |                                                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=399,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  399 |                                  void (^retry)(void));
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=405,col=58::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  405 | void settings_ensure_explicit_krw_async(UIViewController *presenter,
-      |                                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=406,col=50::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  406 |                                         NSString *toolName,
-      |                                                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=407,col=47::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  407 |                                         void (^completion)(BOOL ready));
-      |                                               ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=412,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
-      |                                                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=412,col=77::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
-      |                                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=412,col=78::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
-      |                                                                              ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=412,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
-      |                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=413,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  413 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=413,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  413 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=414,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  414 | void settings_kernel_file_tool_async(const char *tag, BOOL allowFullExploit,
-      |                                                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=415,col=60::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  415 |                                      BOOL (^work)(NSString **message),
-      |                                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=415,col=61::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  415 |                                      BOOL (^work)(NSString **message),
-      |                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=415,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  415 |                                      BOOL (^work)(NSString **message),
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=416,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  416 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=416,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  416 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=423,col=66::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
-      |                                                                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=423,col=90::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
-      |                                                                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=424,col=62::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  424 |                                                     NSString *message));
-      |                                                              ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=423,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=425,col=72::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  425 | void settings_daemons_apply_async(NSDictionary<NSString *, NSNumber *> *changes, BOOL allowFullExploit,
-      |                                                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=426,col=72::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  426 |                                   void (^completion)(BOOL ok, NSString *message));
-      |                                                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=426,col=41::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  426 |                                   void (^completion)(BOOL ok, NSString *message));
-      |                                         ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=428,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  428 | UIViewController *settings_make_daemons_viewer(void);
-      |                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=430,col=14::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  430 | NSDictionary *settings_kernel_access_status(void);
-      |              ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=435,col=66::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
-      |                                                                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=435,col=85::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
-      |                                                                                     ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=435,col=103::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
-      |                                                                                                       ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=435,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=436,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  436 | UIViewController *settings_make_system_info_viewer(void);
-      |                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=440,col=19::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  440 | NSSet<NSString *> *settings_running_process_names(void);
-      |                   ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=444,col=19::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  444 | NSSet<NSString *> *settings_active_process_names(void);
-      |                   ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=446,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  446 | UIViewController *settings_make_cleaner_viewer(void);
-      |                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=457,col=64::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  457 | typedef void (^SettingsProgressBlock)(float fraction, NSString *step, NSTimeInterval animateOver, int target);
-      |                                                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=462,col=64::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  462 | void settings_power_action_async(BOOL reboot, UIViewController *host,
-      |                                                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=463,col=34::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  463 |                                  SettingsProgressBlock progress,
-      |                                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=464,col=71::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  464 |                                  void (^completion)(BOOL ok, NSString *message));
-      |                                                                       ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=464,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  464 |                                  void (^completion)(BOOL ok, NSString *message));
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=468,col=36::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  468 | void settings_carplay_unlock_async(SettingsProgressBlock progress,
-      |                                    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=469,col=73::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  469 |                                    void (^completion)(BOOL ok, NSString *message));
-      |                                                                         ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=469,col=42::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  469 |                                    void (^completion)(BOOL ok, NSString *message));
-      |                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=479,col=43::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  479 |                                           SettingsProgressBlock progress,
-      |                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=480,col=80::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  480 |                                           void (^completion)(BOOL ok, NSString *message,
-      |                                                                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=480,col=49::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  480 |                                           void (^completion)(BOOL ok, NSString *message,
-      |                                                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=489,col=59::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  489 | NSInteger settings_location_services_take_origin(NSString **bundleID);
-      |                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=489,col=60::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  489 | NSInteger settings_location_services_take_origin(NSString **bundleID);
-      |                                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=495,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  495 | - (instancetype)initWithUnderlyingSection:(NSInteger)underlyingSection
-      |    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=497,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  497 | - (instancetype)initWithStyle:(UITableViewStyle)style NS_UNAVAILABLE;
-      |    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=498,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  498 | - (instancetype)initWithCoder:(NSCoder *)coder;
-      |    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=498,col=40::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  498 | - (instancetype)initWithCoder:(NSCoder *)coder;
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=499,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  499 | - (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil NS_UNAVAILABLE;
-      |    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=524,col=52::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  524 | + (NSArray<NSDictionary<NSString *, NSString *> *> *)settingsSummaryForSection:(NSInteger)section;
-      |                                                    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../tweaks/QuickLoader.h,line=11,col=34::a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
-   11 | bool quickloader_apply_in_session();
-      |                                  ^
 [[36mCyanide[0m] [1mCompiling[0m SceneDelegate.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    16 | - (void)showFileText:(NSString *)text;
@@ -3236,8 +3236,8 @@ eturn YES;
   387 |                                      void (^completion)(BOOL ok, NSString *message));
       |                                                                           ^
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=387,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  387 |                            
-          void (^completion)(BOOL ok, NSString *message));
+  387 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                            ^
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=391,col=42::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
   391 | void settings_font_tool_async(const char *tag, BOOL (^work)(void),
       |                                          ^
@@ -3698,26 +3698,26 @@ eturn YES;
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/LogViewController.h,line=30,col=41::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    30 | void log_restore_sheet(UIViewController *screen);
       |                                         ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=8524,col=56::'windows' is deprecated: first deprecated in iOS 15.0 - Use UIWindowScene.windows on a relevant window scene instead [-Wdeprecated-declarations]
- 8524 |     return fallback ?: UIApplication.sharedApplication.windows.firstObject;
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=8526,col=56::'windows' is deprecated: first deprecated in iOS 15.0 - Use UIWindowScene.windows on a relevant window scene instead [-Wdeprecated-declarations]
+ 8526 |     return fallback ?: UIApplication.sharedApplication.windows.firstObject;
       |                                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=16684,col=24::convenience initializer should not invoke an initializer on 'super' [-Wobjc-designated-initializers]
- 16684 |     if ((self = [super initWithCoder:coder])) {
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=16686,col=24::convenience initializer should not invoke an initializer on 'super' [-Wobjc-designated-initializers]
+ 16686 |     if ((self = [super initWithCoder:coder])) {
        |                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=16678,col=1::convenience initializer missing a 'self' call to another initializer [-Wobjc-designated-initializers]
- 16678 | - (instancetype)initWithCoder:(NSCoder *)coder
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=16680,col=1::convenience initializer missing a 'self' call to another initializer [-Wobjc-designated-initializers]
+ 16680 | - (instancetype)initWithCoder:(NSCoder *)coder
        | ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=17465,col=9::'contentEdgeInsets' is deprecated: first deprecated in iOS 15.0 - This property is ignored when using UIButtonConfiguration [-Wdeprecated-declarations]
- 17465 |     btn.contentEdgeInsets = UIEdgeInsetsMake(0, 0, 0, 4);
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=17467,col=9::'contentEdgeInsets' is deprecated: first deprecated in iOS 15.0 - This property is ignored when using UIButtonConfiguration [-Wdeprecated-declarations]
+ 17467 |     btn.contentEdgeInsets = UIEdgeInsetsMake(0, 0, 0, 4);
        |         ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=21034,col=12::'contentEdgeInsets' is deprecated: first deprecated in iOS 15.0 - This property is ignored when using UIButtonConfiguration [-Wdeprecated-declarations]
- 21034 |     button.contentEdgeInsets = UIEdgeInsetsMake(10, 8, 10, 8);
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=21036,col=12::'contentEdgeInsets' is deprecated: first deprecated in iOS 15.0 - This property is ignored when using UIButtonConfiguration [-Wdeprecated-declarations]
+ 21036 |     button.contentEdgeInsets = UIEdgeInsetsMake(10, 8, 10, 8);
        |            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=24314,col=125::'UIDocumentPickerModeImport' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
- 24314 |             UIDocumentPickerViewController *dp = [[UIDocumentPickerViewController alloc] initWithDocumentTypes:types inMode:UIDocumentPickerModeImport];
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=24316,col=125::'UIDocumentPickerModeImport' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+ 24316 |             UIDocumentPickerViewController *dp = [[UIDocumentPickerViewController alloc] initWithDocumentTypes:types inMode:UIDocumentPickerModeImport];
        |                                                                                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=24314,col=90::'initWithDocumentTypes:inMode:' is deprecated: first deprecated in iOS 14.0 [-Wdeprecated-declarations]
- 24314 |             UIDocumentPickerViewController *dp = [[UIDocumentPickerViewController alloc] initWithDocumentTypes:types inMode:UIDocumentPickerModeImport];
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.m,line=24316,col=90::'initWithDocumentTypes:inMode:' is deprecated: first deprecated in iOS 14.0 [-Wdeprecated-declarations]
+ 24316 |             UIDocumentPickerViewController *dp = [[UIDocumentPickerViewController alloc] initWithDocumentTypes:types inMode:UIDocumentPickerModeImport];
        |                                                                                          ^~~~~~~~~~~~~~~~~~~~~
 [[36mCyanide[0m] [1mCompiling[0m RepoTweaks.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/QuickLoader.h,line=11,col=34::a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
@@ -6380,6 +6380,13 @@ eturn YES;
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    71 | NSString *log_inapp_buffer_snapshot(void);
       |          ^
+[[36mCyanide[0m] [1mCompiling[0m MigFilterBypassThread.m
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/TaskRop/../kexploit/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   16 | - (void)showFileText:(NSString *)text;
+      |                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/TaskRop/../kexploit/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   71 | NSString *log_inapp_buffer_snapshot(void);
+      |          ^
 [[36mCyanide[0m] [1mCompiling[0m MainTabBarController.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    16 | - (void)showFileText:(NSString *)text;
@@ -6615,13 +6622,6 @@ eturn YES;
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=524,col=52::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
   524 | + (NSArray<NSDictionary<NSString *, NSString *> *> *)settingsSummaryForSection:(NSInteger)section;
       |                                                    ^
-[[36mCyanide[0m] [1mCompiling[0m MigFilterBypassThread.m
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/TaskRop/../kexploit/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   16 | - (void)showFileText:(NSString *)text;
-      |                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/TaskRop/../kexploit/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   71 | NSString *log_inapp_buffer_snapshot(void);
-      |          ^
 [[36mCyanide[0m] [1mCompiling[0m LogViewController.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/LogViewController.h,line=17,col=9::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    17 | UILabel *log_banner(void);
@@ -7694,253 +7694,6 @@ eturn YES;
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/HomeViewController.m,line=202,col=25::unused variable 'weakSelf' [-Wunused-variable]
   202 |     __weak typeof(self) weakSelf = self;
       |                         ^~~~~~~~
-[[36mCyanide[0m] [1mCompiling[0m FileBrowserViewController.m
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=64,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   64 | extern NSString * const kSettingsFileBrowserShowHidden;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=346,col=58::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  346 | void settings_best_effort_termination_cleanup(const char *reason);
-      |                                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=357,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  357 | extern NSString * const kSettingsFullExploitRequiredMessage;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=359,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  359 | extern NSString * const kSettingsLocationServicesLinksEnabled;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=361,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  361 | extern NSString * const kSettingsPowerLinksEnabled;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=363,col=76::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  363 |                                       void (^completion)(BOOL ok, NSString *message));
-      |                                                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=363,col=45::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  363 |                                       void (^completion)(BOOL ok, NSString *message));
-      |                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=369,col=92::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  369 |                                                       void (^completion)(BOOL ok, NSString *message));
-      |                                                                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=369,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  369 |                                                       void (^completion)(BOOL ok, NSString *message));
-      |                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=374,col=53::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  374 | void settings_run_exploit_with_log(UIViewController *presenter, void (^completion)(BOOL ready));
-      |                                                     ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=374,col=71::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  374 | void settings_run_exploit_with_log(UIViewController *presenter, void (^completion)(BOOL ready));
-      |                                                                       ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=380,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  380 | extern NSString * const kSettingsNoKernelAccessHint;
-      |                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=382,col=57::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  382 | BOOL settings_tool_exploit_was_offered(UIViewController *tool);
-      |                                                         ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=386,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  386 | void settings_springboard_tool_async(const char *tag, BOOL (^work)(void),
-      |                                                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=386,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  386 | void settings_springboard_tool_async(const char *tag, BOOL (^work)(void),
-      |                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=387,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  387 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=387,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  387 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=391,col=42::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  391 | void settings_font_tool_async(const char *tag, BOOL (^work)(void),
-      |                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=391,col=54::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  391 | void settings_font_tool_async(const char *tag, BOOL (^work)(void),
-      |                                                      ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=392,col=68::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  392 |                               void (^completion)(BOOL ok, NSString *message));
-      |                                                                    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=392,col=37::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  392 |                               void (^completion)(BOOL ok, NSString *message));
-      |                                     ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=398,col=51::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
-      |                                                   ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=398,col=70::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
-      |                                                                      ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=398,col=91::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
-      |                                                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=399,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  399 |                                  void (^retry)(void));
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=405,col=58::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  405 | void settings_ensure_explicit_krw_async(UIViewController *presenter,
-      |                                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=406,col=50::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  406 |                                         NSString *toolName,
-      |                                                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=407,col=47::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  407 |                                         void (^completion)(BOOL ready));
-      |                                               ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=412,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
-      |                                                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=412,col=77::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
-      |                                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=412,col=78::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
-      |                                                                              ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=412,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
-      |                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=413,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  413 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=413,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  413 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=414,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  414 | void settings_kernel_file_tool_async(const char *tag, BOOL allowFullExploit,
-      |                                                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=415,col=60::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  415 |                                      BOOL (^work)(NSString **message),
-      |                                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=415,col=61::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  415 |                                      BOOL (^work)(NSString **message),
-      |                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=415,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  415 |                                      BOOL (^work)(NSString **message),
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=416,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  416 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=416,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  416 |                                      void (^completion)(BOOL ok, NSString *message));
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=423,col=66::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
-      |                                                                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=423,col=90::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
-      |                                                                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=424,col=62::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  424 |                                                     NSString *message));
-      |                                                              ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=423,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=425,col=72::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  425 | void settings_daemons_apply_async(NSDictionary<NSString *, NSNumber *> *changes, BOOL allowFullExploit,
-      |                                                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=426,col=72::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  426 |                                   void (^completion)(BOOL ok, NSString *message));
-      |                                                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=426,col=41::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  426 |                                   void (^completion)(BOOL ok, NSString *message));
-      |                                         ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=428,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  428 | UIViewController *settings_make_daemons_viewer(void);
-      |                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=430,col=14::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  430 | NSDictionary *settings_kernel_access_status(void);
-      |              ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=435,col=66::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
-      |                                                                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=435,col=85::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
-      |                                                                                     ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=435,col=103::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
-      |                                                                                                       ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=435,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=436,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  436 | UIViewController *settings_make_system_info_viewer(void);
-      |                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=440,col=19::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  440 | NSSet<NSString *> *settings_running_process_names(void);
-      |                   ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=444,col=19::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  444 | NSSet<NSString *> *settings_active_process_names(void);
-      |                   ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=446,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  446 | UIViewController *settings_make_cleaner_viewer(void);
-      |                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=457,col=64::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  457 | typedef void (^SettingsProgressBlock)(float fraction, NSString *step, NSTimeInterval animateOver, int target);
-      |                                                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=462,col=64::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  462 | void settings_power_action_async(BOOL reboot, UIViewController *host,
-      |                                                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=463,col=34::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  463 |                                  SettingsProgressBlock progress,
-      |                                  ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=464,col=71::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  464 |                                  void (^completion)(BOOL ok, NSString *message));
-      |                                                                       ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=464,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  464 |                                  void (^completion)(BOOL ok, NSString *message));
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=468,col=36::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  468 | void settings_carplay_unlock_async(SettingsProgressBlock progress,
-      |                                    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=469,col=73::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  469 |                                    void (^completion)(BOOL ok, NSString *message));
-      |                                                                         ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=469,col=42::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  469 |                                    void (^completion)(BOOL ok, NSString *message));
-      |                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=479,col=43::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  479 |                                           SettingsProgressBlock progress,
-      |                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=480,col=80::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  480 |                                           void (^completion)(BOOL ok, NSString *message,
-      |                                                                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=480,col=49::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  480 |                                           void (^completion)(BOOL ok, NSString *message,
-      |                                                 ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=489,col=59::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  489 | NSInteger settings_location_services_take_origin(NSString **bundleID);
-      |                                                           ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=489,col=60::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  489 | NSInteger settings_location_services_take_origin(NSString **bundleID);
-      |                                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=495,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  495 | - (instancetype)initWithUnderlyingSection:(NSInteger)underlyingSection
-      |    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=497,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  497 | - (instancetype)initWithStyle:(UITableViewStyle)style NS_UNAVAILABLE;
-      |    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=498,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  498 | - (instancetype)initWithCoder:(NSCoder *)coder;
-      |    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=498,col=40::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  498 | - (instancetype)initWithCoder:(NSCoder *)coder;
-      |                                        ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=499,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  499 | - (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil NS_UNAVAILABLE;
-      |    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=524,col=52::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-  524 | + (NSArray<NSDictionary<NSString *, NSString *> *> *)settingsSummaryForSection:(NSInteger)section;
-      |                                                    ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/kexploit/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   16 | - (void)showFileText:(NSString *)text;
-      |                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/kexploit/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   71 | NSString *log_inapp_buffer_snapshot(void);
-      |          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/FileBrowserViewController.m,line=2166,col=44::block implicitly retains 'self'; explicitly mention 'self' to indicate this is intended behavior [-Wimplicit-retain-self]
- 2166 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent; });
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/FileBrowserViewController.m,line=2462,col=44::block implicitly retains 'self'; explicitly mention 'self' to indicate this is intended behavior [-Wimplicit-retain-self]
- 2462 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent.length ? _path.lastPathComponent : _path; });
-      |                                            ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/FileBrowserViewController.m,line=2462,col=77::block implicitly retains 'self'; explicitly mention 'self' to indicate this is intended behavior [-Wimplicit-retain-self]
- 2462 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent.length ? _path.lastPathComponent : _path; });
-      |                                                                             ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/FileBrowserViewController.m,line=2462,col=103::block implicitly retains 'self'; explicitly mention 'self' to indicate this is intended behavior [-Wimplicit-retain-self]
- 2462 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent.length ? _path.lastPathComponent : _path; });
-      |                                                                                                       ^
 [[36mCyanide[0m] [1mCompiling[0m FBAppContainers.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/utils/file_access.h,line=19,col=33::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    19 | BOOL file_access_opens(NSString *path);
@@ -8188,6 +7941,253 @@ eturn YES;
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=524,col=52::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
   524 | + (NSArray<NSDictionary<NSString *, NSString *> *> *)settingsSummaryForSection:(NSInteger)section;
       |                                                    ^
+[[36mCyanide[0m] [1mCompiling[0m FileBrowserViewController.m
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=64,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   64 | extern NSString * const kSettingsFileBrowserShowHidden;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=346,col=58::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  346 | void settings_best_effort_termination_cleanup(const char *reason);
+      |                                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=357,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  357 | extern NSString * const kSettingsFullExploitRequiredMessage;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=359,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  359 | extern NSString * const kSettingsLocationServicesLinksEnabled;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=361,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  361 | extern NSString * const kSettingsPowerLinksEnabled;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=363,col=76::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  363 |                                       void (^completion)(BOOL ok, NSString *message));
+      |                                                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=363,col=45::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  363 |                                       void (^completion)(BOOL ok, NSString *message));
+      |                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=369,col=92::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  369 |                                                       void (^completion)(BOOL ok, NSString *message));
+      |                                                                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=369,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  369 |                                                       void (^completion)(BOOL ok, NSString *message));
+      |                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=374,col=53::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  374 | void settings_run_exploit_with_log(UIViewController *presenter, void (^completion)(BOOL ready));
+      |                                                     ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=374,col=71::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  374 | void settings_run_exploit_with_log(UIViewController *presenter, void (^completion)(BOOL ready));
+      |                                                                       ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=380,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  380 | extern NSString * const kSettingsNoKernelAccessHint;
+      |                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=382,col=57::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  382 | BOOL settings_tool_exploit_was_offered(UIViewController *tool);
+      |                                                         ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=386,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  386 | void settings_springboard_tool_async(const char *tag, BOOL (^work)(void),
+      |                                                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=386,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  386 | void settings_springboard_tool_async(const char *tag, BOOL (^work)(void),
+      |                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=387,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  387 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=387,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  387 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=391,col=42::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  391 | void settings_font_tool_async(const char *tag, BOOL (^work)(void),
+      |                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=391,col=54::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  391 | void settings_font_tool_async(const char *tag, BOOL (^work)(void),
+      |                                                      ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=392,col=68::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  392 |                               void (^completion)(BOOL ok, NSString *message));
+      |                                                                    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=392,col=37::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  392 |                               void (^completion)(BOOL ok, NSString *message));
+      |                                     ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=398,col=51::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
+      |                                                   ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=398,col=70::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
+      |                                                                      ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=398,col=91::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  398 | void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView, NSString *toolName,
+      |                                                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=399,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  399 |                                  void (^retry)(void));
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=405,col=58::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  405 | void settings_ensure_explicit_krw_async(UIViewController *presenter,
+      |                                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=406,col=50::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  406 |                                         NSString *toolName,
+      |                                                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=407,col=47::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  407 |                                         void (^completion)(BOOL ready));
+      |                                               ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=412,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
+      |                                                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=412,col=77::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
+      |                                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=412,col=78::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
+      |                                                                              ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=412,col=61::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  412 | void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),
+      |                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=413,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  413 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=413,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  413 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=414,col=49::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  414 | void settings_kernel_file_tool_async(const char *tag, BOOL allowFullExploit,
+      |                                                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=415,col=60::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  415 |                                      BOOL (^work)(NSString **message),
+      |                                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=415,col=61::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  415 |                                      BOOL (^work)(NSString **message),
+      |                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=415,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  415 |                                      BOOL (^work)(NSString **message),
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=416,col=75::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  416 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=416,col=44::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  416 |                                      void (^completion)(BOOL ok, NSString *message));
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=423,col=66::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
+      |                                                                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=423,col=90::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
+      |                                                                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=424,col=62::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  424 |                                                     NSString *message));
+      |                                                              ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=423,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  423 |                                  void (^completion)(NSDictionary *disabled, NSDictionary *running,
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=425,col=72::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  425 | void settings_daemons_apply_async(NSDictionary<NSString *, NSNumber *> *changes, BOOL allowFullExploit,
+      |                                                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=426,col=72::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  426 |                                   void (^completion)(BOOL ok, NSString *message));
+      |                                                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=426,col=41::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  426 |                                   void (^completion)(BOOL ok, NSString *message));
+      |                                         ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=428,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  428 | UIViewController *settings_make_daemons_viewer(void);
+      |                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=430,col=14::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  430 | NSDictionary *settings_kernel_access_status(void);
+      |              ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=435,col=66::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
+      |                                                                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=435,col=85::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
+      |                                                                                     ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=435,col=103::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
+      |                                                                                                       ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=435,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  435 |                                  void (^completion)(NSDictionary *battery, NSString *source, NSString *message));
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=436,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  436 | UIViewController *settings_make_system_info_viewer(void);
+      |                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=440,col=19::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  440 | NSSet<NSString *> *settings_running_process_names(void);
+      |                   ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=444,col=19::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  444 | NSSet<NSString *> *settings_active_process_names(void);
+      |                   ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=446,col=18::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  446 | UIViewController *settings_make_cleaner_viewer(void);
+      |                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=457,col=64::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  457 | typedef void (^SettingsProgressBlock)(float fraction, NSString *step, NSTimeInterval animateOver, int target);
+      |                                                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=462,col=64::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  462 | void settings_power_action_async(BOOL reboot, UIViewController *host,
+      |                                                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=463,col=34::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  463 |                                  SettingsProgressBlock progress,
+      |                                  ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=464,col=71::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  464 |                                  void (^completion)(BOOL ok, NSString *message));
+      |                                                                       ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=464,col=40::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  464 |                                  void (^completion)(BOOL ok, NSString *message));
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=468,col=36::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  468 | void settings_carplay_unlock_async(SettingsProgressBlock progress,
+      |                                    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=469,col=73::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  469 |                                    void (^completion)(BOOL ok, NSString *message));
+      |                                                                         ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=469,col=42::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  469 |                                    void (^completion)(BOOL ok, NSString *message));
+      |                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=479,col=43::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  479 |                                           SettingsProgressBlock progress,
+      |                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=480,col=80::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  480 |                                           void (^completion)(BOOL ok, NSString *message,
+      |                                                                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=480,col=49::block pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  480 |                                           void (^completion)(BOOL ok, NSString *message,
+      |                                                 ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=489,col=59::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  489 | NSInteger settings_location_services_take_origin(NSString **bundleID);
+      |                                                           ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=489,col=60::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  489 | NSInteger settings_location_services_take_origin(NSString **bundleID);
+      |                                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=495,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  495 | - (instancetype)initWithUnderlyingSection:(NSInteger)underlyingSection
+      |    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=497,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  497 | - (instancetype)initWithStyle:(UITableViewStyle)style NS_UNAVAILABLE;
+      |    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=498,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  498 | - (instancetype)initWithCoder:(NSCoder *)coder;
+      |    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=498,col=40::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  498 | - (instancetype)initWithCoder:(NSCoder *)coder;
+      |                                        ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=499,col=4::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  499 | - (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil NS_UNAVAILABLE;
+      |    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/SettingsViewController.h,line=524,col=52::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+  524 | + (NSArray<NSDictionary<NSString *, NSString *> *> *)settingsSummaryForSection:(NSInteger)section;
+      |                                                    ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/kexploit/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   16 | - (void)showFileText:(NSString *)text;
+      |                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/kexploit/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   71 | NSString *log_inapp_buffer_snapshot(void);
+      |          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/FileBrowserViewController.m,line=2166,col=44::block implicitly retains 'self'; explicitly mention 'self' to indicate this is intended behavior [-Wimplicit-retain-self]
+ 2166 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent; });
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/FileBrowserViewController.m,line=2462,col=44::block implicitly retains 'self'; explicitly mention 'self' to indicate this is intended behavior [-Wimplicit-retain-self]
+ 2462 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent.length ? _path.lastPathComponent : _path; });
+      |                                            ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/FileBrowserViewController.m,line=2462,col=77::block implicitly retains 'self'; explicitly mention 'self' to indicate this is intended behavior [-Wimplicit-retain-self]
+ 2462 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent.length ? _path.lastPathComponent : _path; });
+      |                                                                             ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/FileBrowserViewController.m,line=2462,col=103::block implicitly retains 'self'; explicitly mention 'self' to indicate this is intended behavior [-Wimplicit-retain-self]
+ 2462 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent.length ? _path.lastPathComponent : _path; });
+      |                                                                                                       ^
 [[36mCyanide[0m] [1mCompiling[0m Exception.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/TaskRop/../kexploit/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    16 | - (void)showFileText:(NSString *)text;
@@ -9628,10 +9628,10 @@ eturn YES;
 ==> packaging /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/build/Cyanide-2.0.13.ipa (version 2.0.13)
 ==> wrote /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/build/Cyanide-2.0.13.ipa (8.1M)
 ==> symlink /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/build/Cyanide.ipa -> Cyanide-2.0.13.ipa
--rw-r--r--  1 runner  staff  8464814 Jan  1 15:01 src/build/Cyanide-2.0.13.ipa
-lrwxr-xr-x  1 runner  staff       18 Jan  1 15:01 src/build/Cyanide.ipa -> Cyanide-2.0.13.ipa
+-rw-r--r--  1 runner  staff  8467643 Jan  1 15:12 src/build/Cyanide-2.0.13.ipa
+lrwxr-xr-x  1 runner  staff       18 Jan  1 15:12 src/build/Cyanide.ipa -> Cyanide-2.0.13.ipa
 == package ==
-6c35acfe932f7c4e5da6ccd2fc93434d39d718dac1f3793f607014b9f2d7c65d  dist/Cyanide-FontOneClick.ipa
+9bffdbd89d8babe95ce66e54818e37a480f3e9169012b31f35d7262971d8bfb9  dist/Cyanide-FontOneClick.ipa
 == release ==
 https://github.com/comino929/cyanide-font-oneclick/releases/tag/font-oneclick-latest
 DONE dist/Cyanide-FontOneClick.ipa
