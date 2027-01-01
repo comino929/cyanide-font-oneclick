@@ -72,15 +72,15 @@ cp fonts/xiaoke-nailao.ttf "$APP/xiaoke-nailao.ttf" || fail "copy ttf"
 rm -f "$APP/PingFangUI.ttc" || true
 rm -rf "$APP/_CodeSignature" "$APP/embedded.mobileprovision" || true
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" || fail "version"
-OUT="dist/Cyanide-FontOneClick-v5-${VERSION}.ipa"
+OUT="dist/Cyanide-FontOneClick.ipa"
 ( cd stage && zip -qry "../$OUT" Payload ) || fail "zip"
 shasum -a 256 "$OUT" | tee dist/SHA256.txt
 
 echo "== release =="
-TAG="font-oneclick-v5-${VERSION}"
+TAG="font-oneclick-latest"
 gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
 gh release create "$TAG" "$OUT" dist/SHA256.txt \
-  --title "Cyanide Font One-Click v5 (${VERSION}) — 精简标题版（iPad 9 内核修复 + 一键导出日志 + 全中文）" \
-  --notes "Cyanide-terminus beta-11 (6b49e3a) + v1-v5: v4 A13 24A446 KRW fix + one-tap log export; v5 removes the bundled font name from the first one-tap row title. Unsigned IPA." || fail "release failed"
+  --title "Cyanide Font One-Click (${VERSION}) — 固定文件名版" \
+  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA." || fail "release failed"
 echo "DONE $OUT"
 commit_log
