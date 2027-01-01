@@ -6,7 +6,7 @@ Build version 17F113
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 5658k    0 5658k    0     0  8697k      0 --:--:-- --:--:-- --:--:-- 8697k100 31.9M    0 31.9M    0     0  19.3M      0 --:--:--  0:00:01 --:--:-- 26.4M100 36.3M    0 36.3M    0     0  19.7M      0 --:--:--  0:00:01 --:--:-- 25.8M
+100 7524k    0 7524k    0     0   9.8M      0 --:--:-- --:--:-- --:--:--  9.8M100 29.0M    0 29.0M    0     0  16.9M      0 --:--:--  0:00:01 --:--:-- 22.3M100 36.3M    0 36.3M    0     0  18.0M      0 --:--:--  0:00:02 --:--:-- 22.9M
 == apply patches ==
 patched Cyanide/tweaks/font_overwrite.h
 patched Cyanide/tweaks/font_overwrite.m
@@ -60,12 +60,23 @@ patched Cyanide/tweaks/font_merge.m
 v12 done
 patched Cyanide/tweaks/font_merge.m
 v13 done
+patched Cyanide/tweaks/font_merge.m
+patched Cyanide/tweaks/font_merge.m
+patched Cyanide/tweaks/font_merge.m
+patched Cyanide/tweaks/font_merge.m
+patched Cyanide/tweaks/font_merge.m
+v14 done
 == fonts ==
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      2      0  0:00:01 --:--:--  0:00:01     2
-  3 4603k    3  142k    0     0  99256      0  0:00:47  0:00:01  0:00:46 99256100 4603k  100 4603k    0     0  2543k      0  0:00:01  0:00:01 --:--:-- 12.9M
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0100     2    0     2    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0 75 4603k   75 3470k    0     0   822k      0  0:00:05  0:00:04  0:00:01 1781k100 4603k  100 4603k    0     0  1086k      0  0:00:04  0:00:04 --:--:-- 2340k
 1e9bb17c77d96bf0b141f2e53ba69c602cd5120230c158ea1c38779253b31d97  fonts/xiaoke-nailao.ttf
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      3      0 --:--:-- --:--:-- --:--:--     3
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:14 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:15 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:16 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:17 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:18 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:19 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:20 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:21 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:22 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:23 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:24 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:26 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:27 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:28 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:29 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:30 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:31 --:--:--     0  0 9635k    0 16366    0     0    516      0  5:18:41  0:00:31  5:18:10  3505  5 9635k    5  540k    0     0  16886      0  0:09:44  0:00:32  0:09:12  115k 10 9635k   10 1024k    0     0  30217      0  0:05:26  0:00:34  0:04:52  184k 10 9635k   10 1024k    0     0  29310      0  0:05:36  0:00:35  0:05:01  181k 10 9635k   10 1024k    0     0  28479      0  0:05:46  0:00:36  0:05:10  182k 10 9635k   10 1024k    0     0  27722      0  0:05:55  0:00:37  0:05:18  164k 10 9635k   10 1024k    0     0  26992      0  0:06:05  0:00:38  0:05:27 81232 10 9635k   10 1024k    0     0  26290      0  0:06:15  0:00:39  0:05:36     0 10 9635k   10 1024k    0     0  25601      0  0:06:25  0:00:40  0:05:45     0 10 9635k   10 1024k    0     0  24967      0  0:06:35  0:00:41  0:05:54     0 10 9635k   10 1024k    0     0  24345      0  0:06:45  0:00:43  0:06:02     0 10 9635k   10 1026k    0     0  23935      0  0:06:52  0:00:43  0:06:09   574 14 9635k   14 1364k    0     0  31249      0  0:05:15  0:00:44  0:04:31 72160 15 9635k   15 1536k    0     0  34324      0  0:04:47  0:00:45  0:04:02  105k 15 9635k   15 1536k    0     0  33535      0  0:04:54  0:00:46  0:04:08  104k 15 9635k   15 1536k    0     0  32831      0  0:05:00  0:00:47  0:04:13  105k 15 9635k   15 1536k    0     0  32116      0  0:05:07  0:00:48  0:04:19  100k 15 9635k   15 1536k    0     0  31463      0  0:05:13  0:00:49  0:04:24 33282 15 9635k   15 1536k    0     0  30802      0  0:05:20  0:00:51  0:04:29     0 15 9635k   15 1536k    0     0  30168      0  0:05:27  0:00:52  0:04:35     0 15 9635k   15 1536k    0     0  29600      0  0:05:33  0:00:53  0:04:40     0 15 9635k   15 1536k    0     0  29021      0  0:05:39  0:00:54  0:04:45     0 15 9635k   15 1536k    0     0  28482      0  0:05:46  0:00:55  0:04:51     0 15 9635k   15 1536k    0     0  27971      0  0:05:52  0:00:56  0:04:56     0 15 9635k   15 1536k    0     0  27447      0  0:05:59  0:00:57  0:05:02     0 15 9635k   15 1536k    0     0  26973      0  0:06:05  0:00:58  0:05:07     0 15 9635k   15 1536k    0     0  26514      0  0:06:12  0:00:59  0:05:13     0 15 9635k   15 1536k    0     0  26057      0  0:06:18  0:01:00  0:05:18     0 15 9635k   15 1536k    0     0  25607      0  0:06:25  0:01:01  0:05:24     0 16 9635k   16 1573k    0     0  26028      0  0:06:19  0:01:01  0:05:18  8386 19 9635k   19 1908k    0     0  31026      0  0:05:18  0:01:02  0:04:16 81729 26 9635k   26 2564k    0     0  41222      0  0:03:59  0:01:03  0:02:56  234k 40 9635k   40 3855k    0     0  60857      0  0:02:42  0:01:04  0:01:38  514k 44 9635k   44 4314k    0     0  67263      0  0:02:26  0:01:05  0:01:21  651k 47 9635k   47 4608k    0     0  70623      0  0:02:19  0:01:06  0:01:13  619k 47 9635k   47 4608k    0     0  69573      0  0:02:21  0:01:07  0:01:14  556k 47 9635k   47 4608k    0     0  68543      0  0:02:23  0:01:08  0:01:15  397k 47 9635k   47 4608k    0     0  67560      0  0:02:26  0:01:09  0:01:17  151k 47 9635k   47 4608k    0     0  66596      0  0:02:28  0:01:10  0:01:18 58127 47 9635k   47 4608k    0     0  65633      0  0:02:30  0:01:11  0:01:19     0 47 9635k   47 4608k    0     0  64727      0  0:02:32  0:01:12  0:01:20     0 47 9635k   47 4608k    0     0  63842      0  0:02:34  0:01:13  0:01:21     0 47 9635k   47 4608k    0     0  62951      0  0:02:36  0:01:14  0:01:22     0 47 9635k   47 4608k    0     0  62062      0  0:02:38  0:01:16  0:01:22     0 47 9635k   47 4608k    0     0  61207      0  0:02:41  0:01:17  0:01:24     0 47 9635k   47 4608k    0     0  60389      0  0:02:43  0:01:18  0:01:25     0 47 9635k   47 4608k    0     0  59573      0  0:02:45  0:01:19  0:01:26     0 47 9635k   47 4608k    0     0  58796      0  0:02:47  0:01:20  0:01:27     0 47 9635k   47 4608k    0     0  58019      0  0:02:50  0:01:21  0:01:29     0 47 9635k   47 4608k    0     0  57285      0  0:02:52  0:01:22  0:01:30     0 47 9635k   47 4608k    0     0  56595      0  0:02:54  0:01:23  0:01:31     0 47 9635k   47 4608k    0     0  55878      0  0:02:56  0:01:24  0:01:32     0 47 9635k   47 4608k    0     0  55217      0  0:02:58  0:01:25  0:01:33     0 47 9635k   47 4608k    0     0  54564      0  0:03:00  0:01:26  0:01:34     0 47 9635k   47 4608k    0     0  53933      0  0:03:02  0:01:27  0:01:35     0 47 9635k   47 4608k    0     0  53306      0  0:03:05  0:01:28  0:01:37     0 47 9635k   47 4608k    0     0  52666      0  0:03:07  0:01:29  0:01:38     0 47 9635k   47 4608k    0     0  52047      0  0:03:09  0:01:30  0:01:39     0 47 9635k   47 4608k    0     0  51453      0  0:03:11  0:01:31  0:01:40     0 47 9635k   47 4608k    0     0  50855      0  0:03:14  0:01:32  0:01:42     0 47 9635k   47 4608k    0     0  50273      0  0:03:16  0:01:33  0:01:43     0 47 9635k   47 4608k    0     0  49707      0  0:03:18  0:01:34  0:01:44     0 47 9635k   47 4608k    0     0  49151      0  0:03:20  0:01:36  0:01:44     0 47 9635k   47 4608k    0     0  48626      0  0:03:22  0:01:37  0:01:45     0 50 9635k   50 4897k    0     0  51336      0  0:03:12  0:01:37  0:01:35 60440 58 9635k   58 5634k    0     0  58461      0  0:02:48  0:01:38  0:01:10  212k 63 9635k   63 6144k    0     0  62884      0  0:02:36  0:01:40  0:00:56  300k 63 9635k   63 6144k    0     0  62262      0  0:02:38  0:01:41  0:00:57  304k 63 9635k   63 6144k    0     0  61650      0  0:02:40  0:01:42  0:00:58  306k 63 9635k   63 6144k    0     0  61016      0  0:02:41  0:01:43  0:00:58  229k 63 9635k   63 6144k    0     0  60428      0  0:02:43  0:01:44  0:00:59 96299 63 9635k   63 6144k    0     0  59811      0  0:02:44  0:01:45  0:00:59     0 63 9635k   63 6144k    0     0  59205      0  0:02:46  0:01:46  0:01:00     0 63 9635k   63 6144k    0     0  58623      0  0:02:48  0:01:47  0:01:01     0 63 9635k   63 6145k    0     0  58213      0  0:02:49  0:01:48  0:01:01   352 63 9635k   63 6156k    0     0  57929      0  0:02:50  0:01:48  0:01:02  2615 64 9635k   64 6203k    0     0  57512      0  0:02:51  0:01:50  0:01:01 11596 64 9635k   64 6203k    0     0  56987      0  0:02:53  0:01:51  0:01:02 11730 64 9635k   64 6203k    0     0  56477      0  0:02:54  0:01:52  0:01:02 11839 64 9635k   64 6203k    0     0  55967      0  0:02:56  0:01:53  0:01:03 10989 64 9635k   64 6203k    0     0  55475      0  0:02:57  0:01:54  0:01:03  8567 64 9635k   64 6203k    0     0  54991      0  0:02:59  0:01:55  0:01:04     0 64 9635k   64 6203k    0     0  54484      0  0:03:01  0:01:56  0:01:05     0 64 9635k   64 6203k    0     0  54018      0  0:03:02  0:01:57  0:01:05     0 64 9635k   64 6203k    0     0  53530      0  0:03:04  0:01:58  0:01:06     0 64 9635k   64 6203k    0     0  53059      0  0:03:05  0:01:59  0:01:06     0 65 9635k   65 6271k    0     0  53112      0  0:03:05  0:02:00  0:01:05 12837 69 9635k   69 6656k    0     0  55907      0  0:02:56  0:02:01  0:00:55 87103 74 9635k   74 7169k    0     0  59701      0  0:02:45  0:02:02  0:00:43  179k 74 9635k   74 7169k    0     0  59191      0  0:02:46  0:02:04  0:00:42  180k 74 9635k   74 7169k    0     0  58715      0  0:02:48  0:02:05  0:00:43  181k 74 9635k   74 7169k    0     0  58247      0  0:02:49  0:02:06  0:00:43  174k 74 9635k   74 7169k    0     0  57787      0  0:02:50  0:02:07  0:00:43  100k 74 9635k   74 7169k    0     0  57333      0  0:02:52  0:02:08  0:00:44     0 74 9635k   74 7169k    0     0  56888      0  0:02:53  0:02:09  0:00:44     0 74 9635k   74 7169k    0     0  56417      0  0:02:54  0:02:10  0:00:44     0 74 9635k   74 7174k    0     0  56071      0  0:02:55  0:02:11  0:00:44   881 74 9635k   74 7220k    0     0  56139      0  0:02:55  0:02:11  0:00:44 11160 78 9635k   78 7559k    0     0  58316      0  0:02:49  0:02:12  0:00:37 85206 85 9635k   85 8228k    0     0  62981      0  0:02:36  0:02:13  0:00:23  223k 90 9635k   90 8704k    0     0  65865      0  0:02:29  0:02:15  0:00:14  295k 90 9635k   90 8704k    0     0  65362      0  0:02:30  0:02:16  0:00:14  286k 90 9635k   90 8704k    0     0  64879      0  0:02:32  0:02:17  0:00:15  261k 90 9635k   90 8704k    0     0  64383      0  0:02:33  0:02:18  0:00:15  200k 90 9635k   90 8704k    0     0  63904      0  0:02:34  0:02:19  0:00:15 85625 90 9635k   90 8705k    0     0  63665      0  0:02:34  0:02:20  0:00:14   374 90 9635k   90 8741k    0     0  63445      0  0:02:35  0:02:21  0:00:14  8172 91 9635k   91 8773k    0     0  63346      0  0:02:35  0:02:21  0:00:14 16044 95 9635k   95 9220k    0     0  66026      0  0:02:29  0:02:22  0:00:07  113k 96 9635k   96 9267k    0     0  65992      0  0:02:29  0:02:23  0:00:06  130k 97 9635k   97 9380k    0     0  66297      0  0:02:28  0:02:24  0:00:04  138k 98 9635k   98 9460k    0     0  66467      0  0:02:28  0:02:25  0:00:03  154k 99 9635k   99 9588k    0     0  66873      0  0:02:27  0:02:26  0:00:01  163k100 9635k  100 9635k    0     0  66958      0  0:02:27  0:02:27 --:--:-- 97574
+a0d98f01a5e510f565a0994ed8eebb774d7f9bf3de60d66611fa4ee2120610ac  fonts/fallback-cn.ttf
 == font merge tests ==
 -- test target /System/Library/Fonts/SFNS.ttf
 [FONTMERGE] 327 个自定义字符，1356 个系统补齐字符，共 1879 个字形；保留排版表: 405504 <= 7909644 bytes
@@ -121,11 +132,11 @@ tested targets: 5
 == opaque (hvgl-style) target test ==
 opaque target: 8 faces, renamed 16 outline tables
 [FONTMERGE] opaque face0: name=1644 fvar=0 avar=0 STAT=0 trak=0 meta=3383
-[FONTMERGE] opaque target: 8 faces -> 4755308 <= 66933080 bytes
-OK target=66933080 source=4713876 out=4755308
-note=按系统 8 个字体面重建（原字体为私有轮廓格式，保留 7626 个字符）
+[FONTMERGE] opaque target: 8 faces -> 12698932 <= 66933080 bytes
+OK target=66933080 source=4713876 out=12698932
+note=按系统 8 个字体面重建（原字体为私有轮廓格式，保留 7626 个字符；6968 个自定义字符，21489 个系统补齐字符，共 28384 个字形）
 CORETEXT OK descriptors=8 family=Songti SC
-faces=8 cmap0=7626 source_kept=7626/7626 out=4755308 bytes faces_ok=True
+faces=8 cmap0=28457 source_kept=6968/7626 out=12698932 bytes faces_ok=True
 OPAQUE VALID
 == build ==
 ==> wrote Cyanide/Changelog.plist (1 versions; pending v2.0.13 + 0 tags)
@@ -223,10 +234,6 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/cylinder_lua/lvm.c,line=1451,col=9::variable 'n2' may be uninitialized when used here [-Wconditional-uninitialized]
  1451 |         op_arithK(L, l_addi, luai_numadd);
       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-[[36mCyanide[0m] [1mCompiling[0m ltable.c
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/cylinder_lua/ltable.c,line=177,col=47::variable 'ni' may be uninitialized when used here [-Wconditional-uninitialized]
-  177 |     unsigned int u = cast_uint(i) + cast_uint(ni);
-      |                                               ^~
 [[36mCyanide[0m] [1mCompiling[0m preference_switches.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../utils/file_access.h,line=19,col=33::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    19 | BOOL file_access_opens(NSString *path);
@@ -246,6 +253,10 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../utils/file_access.h,line=29,col=21::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    29 | NSArray<NSString *> *file_access_known_children(NSString *path);
       |                     ^
+[[36mCyanide[0m] [1mCompiling[0m ltable.c
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/cylinder_lua/ltable.c,line=177,col=47::variable 'ni' may be uninitialized when used here [-Wconditional-uninitialized]
+  177 |     unsigned int u = cast_uint(i) + cast_uint(ni);
+      |                                               ^~
 [[36mCyanide[0m] [1mCompiling[0m lock_duration.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../utils/file_access.h,line=19,col=33::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    19 | BOOL file_access_opens(NSString *path);
@@ -1701,11 +1712,11 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/font_merge.m,line=354,col=52::implicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'uint32_t' (aka 'unsigned int') [-Wshorten-64-to-32]
   354 |         if (!len || (size_t)off + len > n) len = n - off;
       |                                                ~ ~~^~~~~
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/font_merge.m,line=958,col=27::unused function 'fm_axis_name_ids' [-Wunused-function]
-  958 | static NSSet<NSNumber *> *fm_axis_name_ids(NSData *fvar, NSData *stat)
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/font_merge.m,line=994,col=27::unused function 'fm_axis_name_ids' [-Wunused-function]
+  994 | static NSSet<NSNumber *> *fm_axis_name_ids(NSData *fvar, NSData *stat)
       |                           ^~~~~~~~~~~~~~~~
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/font_merge.m,line=1005,col=16::unused function 'fm_merged_names' [-Wunused-function]
- 1005 | static NSData *fm_merged_names(NSData *sourceName, NSData *targetName, NSSet<NSNumber *> *ids)
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/font_merge.m,line=1041,col=16::unused function 'fm_merged_names' [-Wunused-function]
+ 1041 | static NSData *fm_merged_names(NSData *sourceName, NSData *targetName, NSSet<NSNumber *> *ids)
       |                ^~~~~~~~~~~~~~~
 [[36mCyanide[0m] [1mCompiling[0m floatingdock.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
@@ -1746,16 +1757,6 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/utils/../kexploit/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    71 | NSString *log_inapp_buffer_snapshot(void);
       |          ^
-[[36mCyanide[0m] [1mCompiling[0m duo_worker_io.m
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_worker_io.m,line=997,col=28::unused variable 'retargetReadback' [-Wunused-variable]
-  997 |     uint64_t maskSlot = 0, retargetReadback = 0, mutexWord = 0;
-      |                            ^~~~~~~~~~~~~~~~
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_worker_io.m,line=1319,col=42::sizeof on array function parameter will return size of 'const uint8_t *' (aka 'const unsigned char *') instead of 'const uint8_t[16]' (aka 'const unsigned char[16]') [-Wsizeof-array-argument]
- 1319 |         memcmp(hello.token, token, sizeof(token)) == 0;
-      |                                          ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_worker_io.m,line=1319,col=43::'memcmp' call operates on objects of type 'const uint8_t' (aka 'const unsigned char') while the size is based on a different type 'const uint8_t *' (aka 'const unsigned char *') [-Wsizeof-pointer-memaccess]
- 1319 |         memcmp(hello.token, token, sizeof(token)) == 0;
-      |                             ~~~~~         ^~~~~
 [[36mCyanide[0m] [1mCompiling[0m fastlockx_lite.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/experimental/../../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    16 | - (void)showFileText:(NSString *)text;
@@ -1766,6 +1767,16 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/experimental/fastlockx_lite.m,line=438,col=13::unused function 'flx_prime_unlock_attempt_no_wake' [-Wunused-function]
   438 | static bool flx_prime_unlock_attempt_no_wake(void)
       |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[[36mCyanide[0m] [1mCompiling[0m duo_worker_io.m
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_worker_io.m,line=997,col=28::unused variable 'retargetReadback' [-Wunused-variable]
+  997 |     uint64_t maskSlot = 0, retargetReadback = 0, mutexWord = 0;
+      |                            ^~~~~~~~~~~~~~~~
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_worker_io.m,line=1319,col=42::sizeof on array function parameter will return size of 'const uint8_t *' (aka 'const unsigned char *') instead of 'const uint8_t[16]' (aka 'const unsigned char[16]') [-Wsizeof-array-argument]
+ 1319 |         memcmp(hello.token, token, sizeof(token)) == 0;
+      |                                          ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_worker_io.m,line=1319,col=43::'memcmp' call operates on objects of type 'const uint8_t' (aka 'const unsigned char') while the size is based on a different type 'const uint8_t *' (aka 'const unsigned char *') [-Wsizeof-pointer-memaccess]
+ 1319 |         memcmp(hello.token, token, sizeof(token)) == 0;
+      |                             ~~~~~         ^~~~~
 [[36mCyanide[0m] [1mCompiling[0m duo_milestone.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_milestone.m,line=1430,col=32::'mach_port_destroy' is deprecated: first deprecated in iOS 15.0 - Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [-Wdeprecated-declarations]
  1430 |     if (MACH_PORT_VALID(port)) mach_port_destroy(mach_task_self(), port);
@@ -1822,8 +1833,8 @@ Version: 3.2.1
  11430 |             returnedEarly = part < RCDuoHoldReleaseSeconds / 2.0;
        |                                    ~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_milestone.m,line=11456,col=28::comparison of floating-point type 'double' with enumeration type 'enum (unnamed at /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_milestone.m:1798:1)' [-Wenum-float-conversion]
- 11456 |     if (RCDuoHeldSeconds() < RCDuoHoldLimitSeconds) return YES;
-       | 
+ 11456 |     if (RCDuoHeldSeconds() < RCDuoHoldLimitSeconds) re
+turn YES;
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_milestone.m,line=11500,col=26::comparison of floating-point type 'double' with enumeration type 'enum (unnamed at /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/terminus/sources/krw/duo_milestone.m:1798:1)' [-Wenum-float-conversion]
  11500 |     if (release->retryAt <= RCDuoHoldBudgetSeconds) return RCDuoHoldBudgetSeconds;
        |         ~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~
@@ -2180,13 +2191,6 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/app_decrypt.m,line=1149,col=17::capturing 'zip' strongly in this block is likely to lead to a retain cycle [-Warc-retain-cycles]
  1149 |                 zip.offset += written;
       |                 ^~~
-[[36mCyanide[0m] [1mCompiling[0m call_recording_sound.m
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   16 | - (void)showFileText:(NSString *)text;
-      |                                ^
-::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
-   71 | NSString *log_inapp_buffer_snapshot(void);
-      |          ^
 [[36mCyanide[0m] [1mCompiling[0m WhatsNewViewController.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=64,col=17::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    64 | extern NSString * const kSettingsFileBrowserShowHidden;
@@ -2416,6 +2420,13 @@ Version: 3.2.1
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/installer/../SettingsViewController.h,line=523,col=52::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
   523 | + (NSArray<NSDictionary<NSString *, NSString *> *> *)settingsSummaryForSection:(NSInteger)section;
       |                                                    ^
+[[36mCyanide[0m] [1mCompiling[0m call_recording_sound.m
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   16 | - (void)showFileText:(NSString *)text;
+      |                                ^
+::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/tweaks/../LogTextView.h,line=71,col=10::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
+   71 | NSString *log_inapp_buffer_snapshot(void);
+      |          ^
 [[36mCyanide[0m] [1mCompiling[0m WQHotdog.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/utils/../LogTextView.h,line=16,col=32::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    16 | - (void)showFileText:(NSString *)text;
@@ -7920,8 +7931,8 @@ Version: 3.2.1
  2462 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent.length ? _path.lastPathComponent : _path; });
       |                                                                             ^
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/FileBrowserViewController.m,line=2462,col=103::block implicitly retains 'self'; explicitly mention 'self' to indicate this is intended behavior [-Wimplicit-retain-self]
- 2462 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent.length ? _path.lastPathComponent : _path; });
-      |                                                                                                       ^
+ 2462 |     CyanideDisplayVerbatim(^{ self.title = _path.lastPathComponent.length ? _path.lastPathComponent : _path; 
+});
 [[36mCyanide[0m] [1mCompiling[0m FBAppContainers.m
 ::warning file=/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/Cyanide/utils/file_access.h,line=19,col=33::pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [-Wnullability-completeness]
    19 | BOOL file_access_opens(NSString *path);
@@ -9609,10 +9620,10 @@ Version: 3.2.1
 ==> packaging /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/build/Cyanide-2.0.13.ipa (version 2.0.13)
 ==> wrote /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/build/Cyanide-2.0.13.ipa (8.1M)
 ==> symlink /Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/src/build/Cyanide.ipa -> Cyanide-2.0.13.ipa
--rw-r--r--  1 runner  staff  8461224 Jan  1 13:06 src/build/Cyanide-2.0.13.ipa
-lrwxr-xr-x  1 runner  staff       18 Jan  1 13:06 src/build/Cyanide.ipa -> Cyanide-2.0.13.ipa
+-rw-r--r--  1 runner  staff  8462778 Jan  1 13:35 src/build/Cyanide-2.0.13.ipa
+lrwxr-xr-x  1 runner  staff       18 Jan  1 13:35 src/build/Cyanide.ipa -> Cyanide-2.0.13.ipa
 == package ==
-42e25ee0b4a36ea34df2e1cd389612e4bec41df6f75e149eb87b5aef42d66efa  dist/Cyanide-FontOneClick.ipa
+595cdb458f5fe009a99c4f93de0b055c9b37aad989e0f671cb0c2750e77b041d  dist/Cyanide-FontOneClick.ipa
 == release ==
 https://github.com/comino929/cyanide-font-oneclick/releases/tag/font-oneclick-latest
 DONE dist/Cyanide-FontOneClick.ipa
