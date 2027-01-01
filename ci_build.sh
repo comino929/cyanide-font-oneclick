@@ -31,28 +31,7 @@ echo "== apply patches =="
 python3 patch/apply_patch.py src || fail "apply patch v1"
 python3 patch/apply_patch_v2.py src || fail "apply patch v2"
 cp patch/v2/font_merge.h patch/v2/font_merge.m src/Cyanide/tweaks/ || fail "copy font_merge"
-python3 - <<'PYFIX' || fail "fix font_merge"
-p = "src/Cyanide/tweaks/font_merge.m"
-s = open(p, encoding="utf-8").read()
-old = "    __autoreleasing NSString *e = nil, *n = nil;"
-new = "    __autoreleasing NSString *e = nil;\n    __autoreleasing NSString *n = nil;"
-assert s.count(old) == 1
-s = s.replace(old, new)
-old2 = """    uint16_t *offPtr = (uint16_t *)offs.mutableBytes;
-    for (NSUInteger s = 0; s + 1 < segCount; s++) {
-        uint16_t gidIdx = offPtr[s];
-        offPtr[s] = (uint16_t)((segCount - s) * 2 + (size_t)gidIdx * 2);
-    }"""
-new2 = """    uint8_t *offB = (uint8_t *)offs.mutableBytes;
-    for (NSUInteger s = 0; s + 1 < segCount; s++) {
-        uint16_t gidIdx = fm_rd16(offB + s * 2);
-        fm_wr16(offB + s * 2, (uint16_t)((segCount - s) * 2 + (size_t)gidIdx * 2));
-    }"""
-assert s.count(old2) == 1, s.count(old2)
-s = s.replace(old2, new2)
-open(p, "w", encoding="utf-8").write(s)
-print("fixed autoreleasing declarations and format4 offsets")
-PYFIX
+python3 patch/apply_patch_v3.py src || fail "apply patch v3"
 
 echo "== fonts =="
 mkdir -p fonts
@@ -90,15 +69,15 @@ cp fonts/xiaoke-nailao.ttf "$APP/xiaoke-nailao.ttf" || fail "copy ttf"
 rm -f "$APP/PingFangUI.ttc" || true
 rm -rf "$APP/_CodeSignature" "$APP/embedded.mobileprovision" || true
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" || fail "version"
-OUT="dist/Cyanide-FontOneClick-v2-${VERSION}.ipa"
+OUT="dist/Cyanide-FontOneClick-v3-${VERSION}.ipa"
 ( cd stage && zip -qry "../$OUT" Payload ) || fail "zip"
 shasum -a 256 "$OUT" | tee dist/SHA256.txt
 
 echo "== release =="
-TAG="font-oneclick-v2-${VERSION}"
+TAG="font-oneclick-v3-${VERSION}"
 gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
 gh release create "$TAG" "$OUT" dist/SHA256.txt \
-  --title "Cyanide Font One-Click v2 (${VERSION}) — custom fonts, fallback merge, size fit" \
-  --notes "Cyanide-terminus beta-11 (6b49e3a) + v2: import any TrueType font, auto-convert to system/italic/mono/clock/Chinese packages, missing glyphs filled from the system font, auto size fitting. Unsigned IPA." || fail "release failed"
+  --title "Cyanide Font One-Click v3 (${VERSION}) — 全中文界面 + 自定义字体自动转换" \
+  --notes "Cyanide-terminus beta-11 (6b49e3a) + v3: all font-tool UI in Simplified Chinese, app defaults to Chinese; custom font import -> auto-convert all 5 font targets, missing glyphs filled from system font, auto size fitting. Unsigned IPA." || fail "release failed"
 echo "DONE $OUT"
 commit_log
