@@ -32,6 +32,8 @@ python3 patch/apply_patch.py src || fail "apply patch v1"
 python3 patch/apply_patch_v2.py src || fail "apply patch v2"
 cp patch/v2/font_merge.h patch/v2/font_merge.m src/Cyanide/tweaks/ || fail "copy font_merge"
 python3 patch/apply_patch_v3.py src || fail "apply patch v3"
+python3 patch/apply_patch_v4.py src || fail "apply patch v4"
+python3 patch/apply_patch_v4b.py src || fail "apply patch v4b"
 
 echo "== fonts =="
 mkdir -p fonts
@@ -69,15 +71,15 @@ cp fonts/xiaoke-nailao.ttf "$APP/xiaoke-nailao.ttf" || fail "copy ttf"
 rm -f "$APP/PingFangUI.ttc" || true
 rm -rf "$APP/_CodeSignature" "$APP/embedded.mobileprovision" || true
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" || fail "version"
-OUT="dist/Cyanide-FontOneClick-v3-${VERSION}.ipa"
+OUT="dist/Cyanide-FontOneClick-v4-${VERSION}.ipa"
 ( cd stage && zip -qry "../$OUT" Payload ) || fail "zip"
 shasum -a 256 "$OUT" | tee dist/SHA256.txt
 
 echo "== release =="
-TAG="font-oneclick-v3-${VERSION}"
+TAG="font-oneclick-v4-${VERSION}"
 gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
 gh release create "$TAG" "$OUT" dist/SHA256.txt \
-  --title "Cyanide Font One-Click v3 (${VERSION}) — 全中文界面 + 自定义字体自动转换" \
-  --notes "Cyanide-terminus beta-11 (6b49e3a) + v3: all font-tool UI in Simplified Chinese, app defaults to Chinese; custom font import -> auto-convert all 5 font targets, missing glyphs filled from system font, auto size fitting. Unsigned IPA." || fail "release failed"
+  --title "Cyanide Font One-Click v4 (${VERSION}) — 修复 iPad 9 / A13 27.0.1 内核访问 + 一键导出日志" \
+  --notes "Cyanide-terminus beta-11 (6b49e3a) + v1-v4: v2 custom fonts/auto-convert/fallback/size fit; v3 all-Chinese UI; v4 ports Samae's hardware-validated A13 redirect (27.0.1 24A446, iPhone 11/iPad 9) KRW fix and adds one-tap log export in the Fonts screen. Unsigned IPA." || fail "release failed"
 echo "DONE $OUT"
 commit_log
