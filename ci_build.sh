@@ -37,8 +37,21 @@ s = open(p, encoding="utf-8").read()
 old = "    __autoreleasing NSString *e = nil, *n = nil;"
 new = "    __autoreleasing NSString *e = nil;\n    __autoreleasing NSString *n = nil;"
 assert s.count(old) == 1
-open(p, "w", encoding="utf-8").write(s.replace(old, new))
-print("fixed autoreleasing declarations")
+s = s.replace(old, new)
+old2 = """    uint16_t *offPtr = (uint16_t *)offs.mutableBytes;
+    for (NSUInteger s = 0; s + 1 < segCount; s++) {
+        uint16_t gidIdx = offPtr[s];
+        offPtr[s] = (uint16_t)((segCount - s) * 2 + (size_t)gidIdx * 2);
+    }"""
+new2 = """    uint8_t *offB = (uint8_t *)offs.mutableBytes;
+    for (NSUInteger s = 0; s + 1 < segCount; s++) {
+        uint16_t gidIdx = fm_rd16(offB + s * 2);
+        fm_wr16(offB + s * 2, (uint16_t)((segCount - s) * 2 + (size_t)gidIdx * 2));
+    }"""
+assert s.count(old2) == 1, s.count(old2)
+s = s.replace(old2, new2)
+open(p, "w", encoding="utf-8").write(s)
+print("fixed autoreleasing declarations and format4 offsets")
 PYFIX
 
 echo "== fonts =="
