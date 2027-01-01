@@ -31,6 +31,15 @@ echo "== apply patches =="
 python3 patch/apply_patch.py src || fail "apply patch v1"
 python3 patch/apply_patch_v2.py src || fail "apply patch v2"
 cp patch/v2/font_merge.h patch/v2/font_merge.m src/Cyanide/tweaks/ || fail "copy font_merge"
+python3 - <<'PYFIX' || fail "fix font_merge"
+p = "src/Cyanide/tweaks/font_merge.m"
+s = open(p, encoding="utf-8").read()
+old = "    __autoreleasing NSString *e = nil, *n = nil;"
+new = "    __autoreleasing NSString *e = nil;\n    __autoreleasing NSString *n = nil;"
+assert s.count(old) == 1
+open(p, "w", encoding="utf-8").write(s.replace(old, new))
+print("fixed autoreleasing declarations")
+PYFIX
 
 echo "== fonts =="
 mkdir -p fonts
