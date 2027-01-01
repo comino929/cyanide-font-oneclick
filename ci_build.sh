@@ -42,6 +42,7 @@ python3 patch/apply_patch_v8.py src || fail "apply patch v8"
 python3 patch/apply_patch_v9.py src || fail "apply patch v9"
 python3 patch/apply_patch_v10.py src || fail "apply patch v10"
 python3 patch/apply_patch_v11.py src || fail "apply patch v11"
+python3 patch/apply_patch_v12.py src || fail "apply patch v12"
 
 echo "== fonts =="
 mkdir -p fonts
@@ -97,7 +98,7 @@ echo "== release =="
 TAG="font-oneclick-latest"
 gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
 gh release create "$TAG" "$OUT" dist/SHA256.txt \
-  --title "Cyanide Font One-Click (${VERSION}) — 修复替换后中文方框与西文字体不生效" \
-  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title, iPad12,1/12,2 routed to A13 Legacy SpringBoard session, iOS 18+ hvgl PingFangUI.ttc replaced with a rebuilt multi-face TTC, dedicated one-click log included in export, real per-target one-tap progress, faster shared-table checksums, compact glyph IDs for large fonts, fixed small-log export tail, iPad 9 font tool now runs kernel-only (no SpringBoard RemoteCall session) and skips remote process restart; WebKit respring reloads fonts; v10 uses imported font names for single-font targets so CoreText/fontd does not ignore the merged font, fixes head checksum, accepts localized 蘋方 family name for Chinese target, adds CoreText load validation and respring-stall logging. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA. v11: zero head.checkSumAdjustment in the opaque PingFangUI.ttc rebuild so its table-directory checksum is valid and CoreText stops drawing tofu boxes; keep the original system name tables for SFUI/Italic/Mono/Clock targets so iOS resolves the replaced fonts instead of falling back to the original Latin font; validation now verifies face names and head checksums." || fail "release failed"
+  --title "Cyanide Font One-Click (${VERSION}) — 修复中文苹方 TTC 仍显示方框" \
+  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title, iPad12,1/12,2 routed to A13 Legacy SpringBoard session, iOS 18+ hvgl PingFangUI.ttc replaced with a rebuilt multi-face TTC, dedicated one-click log included in export, real per-target one-tap progress, faster shared-table checksums, compact glyph IDs for large fonts, fixed small-log export tail, iPad 9 font tool now runs kernel-only (no SpringBoard RemoteCall session) and skips remote process restart; WebKit respring reloads fonts; v10 uses imported font names for single-font targets so CoreText/fontd does not ignore the merged font, fixes head checksum, accepts localized 蘋方 family name for Chinese target, adds CoreText load validation and respring-stall logging. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA. v11: zero head.checkSumAdjustment in the opaque PingFangUI.ttc rebuild so its table-directory checksum is valid and CoreText stops drawing tofu boxes; keep the original system name tables for SFUI/Italic/Mono/Clock targets so iOS resolves the replaced fonts instead of falling back to the original Latin font; validation now verifies face names and head checksums. v12: rebuild opaque PingFangUI.ttc base tables through fm_build_base (clean glyf/cmap/post), log target face identity, and write the fontTools-style last-face TTC checkSumAdjustment." || fail "release failed"
 echo "DONE $OUT"
 commit_log
