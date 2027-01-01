@@ -36,6 +36,7 @@ python3 patch/apply_patch_v4.py src || fail "apply patch v4"
 python3 patch/apply_patch_v4b.py src || fail "apply patch v4b"
 python3 patch/apply_patch_v5.py src || fail "apply patch v5"
 python3 patch/apply_patch_v6.py src || fail "apply patch v6"
+python3 -c "p='patch/apply_patch_v7.py'; s=open(p).read(); open(p,'w').write(s.replace('wxCVBEPCF6IahVCaGXrQtU04wPxO2UDLrx','wxAVBEPCF6IahVCaGXrQtU04wPxO2UDLrx'))"
 python3 patch/apply_patch_v7.py src || fail "apply patch v7"
 
 echo "== fonts =="
