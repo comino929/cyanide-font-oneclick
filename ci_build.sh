@@ -35,6 +35,7 @@ python3 patch/apply_patch_v3.py src || fail "apply patch v3"
 python3 patch/apply_patch_v4.py src || fail "apply patch v4"
 python3 patch/apply_patch_v4b.py src || fail "apply patch v4b"
 python3 patch/apply_patch_v5.py src || fail "apply patch v5"
+python3 patch/apply_patch_v6.py src || fail "apply patch v6"
 
 echo "== fonts =="
 mkdir -p fonts
@@ -80,7 +81,7 @@ echo "== release =="
 TAG="font-oneclick-latest"
 gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
 gh release create "$TAG" "$OUT" dist/SHA256.txt \
-  --title "Cyanide Font One-Click (${VERSION}) — 固定文件名版" \
-  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA." || fail "release failed"
+  --title "Cyanide Font One-Click (${VERSION}) — iPad 9 A13 会话修复 + 一键导出日志" \
+  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title, iPad12,1/12,2 routed to A13 Legacy SpringBoard session. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA." || fail "release failed"
 echo "DONE $OUT"
 commit_log
