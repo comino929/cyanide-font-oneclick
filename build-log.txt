@@ -5,8 +5,8 @@ Build version 17F113
 == fetch upstream ==
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
- 83 36.3M   83 30.4M    0     0  28.3M      0  0:00:01  0:00:01 --:--:-- 28.3M100 36.3M  100 36.3M    0     0  22.8M      0  0:00:01  0:00:01 --:--:-- 11.5M
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0 36.3M    0 12833    0     0  42518      0  0:14:57 --:--:--  0:14:57 42518100 36.3M  100 36.3M    0     0  33.4M      0  0:00:01  0:00:01 --:--:-- 46.2M
 == apply patches ==
 patched Cyanide/tweaks/font_overwrite.h
 patched Cyanide/tweaks/font_overwrite.m
@@ -20,41 +20,55 @@ fixed autoreleasing declarations
 == fonts ==
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      3      0 --:--:-- --:--:-- --:--:--     3100     2  100     2    0     0      3      0 --:--:-- --:--:-- --:--:--     3
- 17 4603k   17  782k    0     0   548k      0  0:00:08  0:00:01  0:00:07  548k100 4603k  100 4603k    0     0  3026k      0  0:00:01  0:00:01 --:--:-- 39.6M
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      1      0  0:00:02  0:00:01  0:00:01     1
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0 47 4603k   47 2174k    0     0   992k      0  0:00:04  0:00:02  0:00:02 2157k100 4603k  100 4603k    0     0  2010k      0  0:00:02  0:00:02 --:--:-- 4165k
 1e9bb17c77d96bf0b141f2e53ba69c602cd5120230c158ea1c38779253b31d97  fonts/xiaoke-nailao.ttf
 == font merge tests ==
-error: externally-managed-environment
-
-× This environment is externally managed
-╰─> To install Python packages system-wide, try brew install
-    xyz, where xyz is the package you are trying to
-    install.
-    
-    If you wish to install a Python library that isn't in Homebrew,
-    use a virtual environment:
-    
-    python3 -m venv path/to/venv
-    source path/to/venv/bin/activate
-    python3 -m pip install xyz
-    
-    If you wish to install a Python application that isn't in Homebrew,
-    it may be easiest to use 'pipx install xyz', which will manage a
-    virtual environment for you. You can install pipx with
-    
-    brew install pipx
-    
-    You may restore the old behavior of pip by passing
-    the '--break-system-packages' flag to pip, or by adding
-    'break-system-packages = true' to your pip.conf file. The latter
-    will permanently disable this error.
-    
-    If you disable this error, we STRONGLY recommend that you additionally
-    pass the '--user' flag to pip, or set 'user = true' in your pip.conf
-    file. Failure to do this can result in a broken Homebrew installation.
-    
-    Read more about this behavior here: <https://peps.python.org/pep-0668/>
-
-note: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.
-hint: See PEP 668 for the detailed specification.
-ERROR: pip fonttools
+-- test target /System/Library/Fonts/SFNS.ttf
+[FONTMERGE] 327 custom chars, 1356 system-fallback chars, 9181 glyphs; layout kept: 493128 <= 7909644 bytes
+OK target=7909644 source=4713876 out=493128
+note=327 custom chars, 1356 system-fallback chars, 9181 glyphs; layout kept
+Traceback (most recent call last):
+  File "/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/tests/validate.py", line 49, in <module>
+    main()
+    ~~~~^^
+  File "/Users/runner/work/cyanide-font-oneclick/cyanide-font-oneclick/tests/validate.py", line 25, in main
+    cm0 = o[0].getBestCmap() or {}
+          ~~~~~~~~~~~~~~~~^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/ttFont.py", line 1458, in getBestCmap
+    self["cmap"].getBestCmap(cmapPreferences=cmapPreferences)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/tables/_c_m_a_p.py", line 117, in getBestCmap
+    return cmapSubtable.cmap
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/tables/_c_m_a_p.py", line 347, in __getattr__
+    self.ensureDecompiled()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/tables/_c_m_a_p.py", line 336, in ensureDecompiled
+    self.decompile(None, None)  # use saved data.
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/tables/_c_m_a_p.py", line 1301, in decompile
+    self.cmap = _make_map(self.ttFont, list(codeToGID), list(codeToGID.values()))
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/tables/_c_m_a_p.py", line 16, in _make_map
+    glyphNames = font.getGlyphNameMany(gids)
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/ttFont.py", line 1265, in getGlyphNameMany
+    glyphOrder = self.getGlyphOrder()
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/ttFont.py", line 1131, in getGlyphOrder
+    self._getGlyphNamesFromCmap()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/ttFont.py", line 1201, in _getGlyphNamesFromCmap
+    for codepoint, name in table.cmap.items():
+                           ^^^^^^^^^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/tables/_c_m_a_p.py", line 347, in __getattr__
+    self.ensureDecompiled()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/tables/_c_m_a_p.py", line 336, in ensureDecompiled
+    self.decompile(None, None)  # use saved data.
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/ftenv/lib/python3.15/site-packages/fontTools/ttLib/tables/_c_m_a_p.py", line 998, in decompile
+    raise TTLibError(
+    ...<3 lines>...
+    )
+fontTools.ttLib.TTLibError: cmap format 4 subtable: glyph index array offset 17467 out of range [0, 1600) in segment 0
+ERROR: validate /System/Library/Fonts/SFNS.ttf
