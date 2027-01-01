@@ -27,14 +27,31 @@ curl -fL --retry 3 -o cyanide.tar.gz "https://github.com/kolbicz/Cyanide-terminu
 rm -rf src && mkdir -p src
 tar -xzf cyanide.tar.gz --strip-components=1 -C src || fail "extract upstream"
 
-echo "== apply patch =="
-python3 patch/apply_patch.py src || fail "apply patch"
+echo "== apply patches =="
+python3 patch/apply_patch.py src || fail "apply patch v1"
+python3 patch/apply_patch_v2.py src || fail "apply patch v2"
+cp patch/v2/font_merge.h patch/v2/font_merge.m src/Cyanide/tweaks/ || fail "copy font_merge"
 
 echo "== fonts =="
 mkdir -p fonts
 curl -fL --retry 3 -o fonts/xiaoke-nailao.ttf "https://aka.doubaocdn.com/s/dTj0wJKgUR" || fail "fetch ttf"
-curl -fL --retry 3 -o fonts/PingFangUI.ttc "https://aka.doubaocdn.com/s/67nPNG4d2x" || fail "fetch ttc"
-shasum -a 256 fonts/xiaoke-nailao.ttf fonts/PingFangUI.ttc
+shasum -a 256 fonts/xiaoke-nailao.ttf
+
+echo "== font merge tests =="
+xcrun clang -fobjc-arc -fmodules -I src/Cyanide/tweaks src/Cyanide/tweaks/font_merge.m tests/fontmerge_test.m -framework Foundation -o "$RUNNER_TEMP/fontmerge_test" || fail "fontmerge test compile"
+python3 -m pip install --quiet --disable-pip-version-check fonttools || fail "pip fonttools"
+TESTED=0
+for TF in /System/Library/Fonts/SFNS.ttf /System/Library/Fonts/SFNSMono.ttf /System/Library/Fonts/PingFang.ttc /System/Library/Fonts/Supplemental/Songti.ttc /System/Library/Fonts/Helvetica.ttc /System/Library/Fonts/Menlo.ttc; do
+  [ -f "$TF" ] || continue
+  echo "-- test target $TF"
+  "$RUNNER_TEMP/fontmerge_test" "$TF" fonts/xiaoke-nailao.ttf "$RUNNER_TEMP/merged_test.bin" || fail "fontmerge $TF"
+  python3 tests/validate.py "$TF" fonts/xiaoke-nailao.ttf "$RUNNER_TEMP/merged_test.bin" || fail "validate $TF"
+  TESTED=$((TESTED + 1))
+done
+echo "tested targets: $TESTED"
+if [ "$TESTED" -eq 0 ]; then
+  echo "WARNING: no known macOS target font found; skipping merge tests"
+fi
 
 echo "== build =="
 ( cd src && bash ./build.sh ) || fail "xcodebuild failed"
@@ -47,18 +64,18 @@ unzip -q "$IPA" -d stage || fail "unzip ipa"
 APP="stage/Payload/Cyanide.app"
 [ -d "$APP" ] || fail "no app in ipa"
 cp fonts/xiaoke-nailao.ttf "$APP/xiaoke-nailao.ttf" || fail "copy ttf"
-cp fonts/PingFangUI.ttc "$APP/PingFangUI.ttc" || fail "copy ttc"
+rm -f "$APP/PingFangUI.ttc" || true
 rm -rf "$APP/_CodeSignature" "$APP/embedded.mobileprovision" || true
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" || fail "version"
-OUT="dist/Cyanide-FontOneClick-${VERSION}.ipa"
+OUT="dist/Cyanide-FontOneClick-v2-${VERSION}.ipa"
 ( cd stage && zip -qry "../$OUT" Payload ) || fail "zip"
 shasum -a 256 "$OUT" | tee dist/SHA256.txt
 
 echo "== release =="
-TAG="font-oneclick-v${VERSION}"
+TAG="font-oneclick-v2-${VERSION}"
 gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
 gh release create "$TAG" "$OUT" dist/SHA256.txt \
-  --title "Cyanide Font One-Click ${VERSION}" \
-  --notes "Cyanide-terminus beta-11 (6b49e3a) + one-tap 小可奶酪体 font replacement (system, italic, mono, clock, Chinese PingFangUI). Unsigned IPA." || fail "release failed"
+  --title "Cyanide Font One-Click v2 (${VERSION}) — custom fonts, fallback merge, size fit" \
+  --notes "Cyanide-terminus beta-11 (6b49e3a) + v2: import any TrueType font, auto-convert to system/italic/mono/clock/Chinese packages, missing glyphs filled from the system font, auto size fitting. Unsigned IPA." || fail "release failed"
 echo "DONE $OUT"
 commit_log
