@@ -51,7 +51,7 @@ echo "== fonts =="
 mkdir -p fonts
 curl -fL --retry 3 -o fonts/xiaoke-nailao.ttf "https://aka.doubaocdn.com/s/dTj0wJKgUR" || fail "fetch ttf"
 shasum -a 256 fonts/xiaoke-nailao.ttf
-curl -fL --retry 3 -o fonts/fallback-cn.ttf "https://aka.doubaocdn.com/s/wGe9ZRHULo" || fail "fetch fallback ttf"
+curl --http1.1 -fL --retry 6 --retry-delay 2 -o fonts/fallback-cn.ttf "https://aka.doubaocdn.com/s/wGe9ZRHULo" || fail "fetch fallback ttf"
 shasum -a 256 fonts/fallback-cn.ttf
 cp fonts/fallback-cn.ttf "$RUNNER_TEMP/fallback-cn.ttf" || fail "stage fallback"
 
