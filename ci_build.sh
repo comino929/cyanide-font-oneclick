@@ -36,6 +36,7 @@ python3 patch/apply_patch_v4.py src || fail "apply patch v4"
 python3 patch/apply_patch_v4b.py src || fail "apply patch v4b"
 python3 patch/apply_patch_v5.py src || fail "apply patch v5"
 python3 patch/apply_patch_v6.py src || fail "apply patch v6"
+python3 patch/apply_patch_v7.py src || fail "apply patch v7"
 
 echo "== fonts =="
 mkdir -p fonts
@@ -57,6 +58,16 @@ done
 echo "tested targets: $TESTED"
 if [ "$TESTED" -eq 0 ]; then
   echo "WARNING: no known macOS target font found; skipping merge tests"
+fi
+
+OPAQUE_TF=/System/Library/Fonts/Supplemental/Songti.ttc
+if [ -f "$OPAQUE_TF" ]; then
+  echo "== opaque (hvgl-style) target test =="
+  "$RUNNER_TEMP/ftenv/bin/python" tests/make_opaque_target.py "$OPAQUE_TF" "$RUNNER_TEMP/opaque_target.ttc" || fail "make opaque target"
+  "$RUNNER_TEMP/fontmerge_test" "$RUNNER_TEMP/opaque_target.ttc" fonts/xiaoke-nailao.ttf "$RUNNER_TEMP/merged_opaque.bin" || fail "fontmerge opaque"
+  "$RUNNER_TEMP/ftenv/bin/python" tests/validate_opaque.py "$OPAQUE_TF" "$RUNNER_TEMP/merged_opaque.bin" fonts/xiaoke-nailao.ttf || fail "validate opaque"
+else
+  echo "WARNING: Songti.ttc not found; skipping opaque target test"
 fi
 
 echo "== build =="
@@ -81,7 +92,7 @@ echo "== release =="
 TAG="font-oneclick-latest"
 gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
 gh release create "$TAG" "$OUT" dist/SHA256.txt \
-  --title "Cyanide Font One-Click (${VERSION}) — iPad 9 A13 会话修复 + 一键导出日志" \
-  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title, iPad12,1/12,2 routed to A13 Legacy SpringBoard session. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA." || fail "release failed"
+  --title "Cyanide Font One-Click (${VERSION}) — 中文替换修复 + iPad 9 A13 会话修复" \
+  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title, iPad12,1/12,2 routed to A13 Legacy SpringBoard session, iOS 18+ hvgl PingFangUI.ttc replaced with a rebuilt multi-face TTC, dedicated one-click log included in export. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA." || fail "release failed"
 echo "DONE $OUT"
 commit_log
