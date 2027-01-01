@@ -40,6 +40,7 @@ python3 -c "p='patch/apply_patch_v7.py'; s=open(p).read(); open(p,'w').write(s.r
 python3 patch/apply_patch_v7.py src || fail "apply patch v7"
 python3 patch/apply_patch_v8.py src || fail "apply patch v8"
 python3 patch/apply_patch_v9.py src || fail "apply patch v9"
+python3 patch/apply_patch_v10.py src || fail "apply patch v10"
 
 echo "== fonts =="
 mkdir -p fonts
@@ -47,7 +48,7 @@ curl -fL --retry 3 -o fonts/xiaoke-nailao.ttf "https://aka.doubaocdn.com/s/dTj0w
 shasum -a 256 fonts/xiaoke-nailao.ttf
 
 echo "== font merge tests =="
-xcrun clang -fobjc-arc -fmodules -I src/Cyanide/tweaks src/Cyanide/tweaks/font_merge.m tests/fontmerge_test.m -framework Foundation -o "$RUNNER_TEMP/fontmerge_test" || fail "fontmerge test compile"
+xcrun clang -fobjc-arc -fmodules -I src/Cyanide/tweaks src/Cyanide/tweaks/font_merge.m tests/fontmerge_test.m -framework Foundation -framework CoreText -o "$RUNNER_TEMP/fontmerge_test" || fail "fontmerge test compile"
 python3 -m venv "$RUNNER_TEMP/ftenv" || fail "venv"
 "$RUNNER_TEMP/ftenv/bin/pip" install --quiet --disable-pip-version-check fonttools || fail "pip fonttools"
 TESTED=0
@@ -95,7 +96,7 @@ echo "== release =="
 TAG="font-oneclick-latest"
 gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
 gh release create "$TAG" "$OUT" dist/SHA256.txt \
-  --title "Cyanide Font One-Click (${VERSION}) — iPad 9 跳过 SpringBoard 会话修复崩溃" \
-  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title, iPad12,1/12,2 routed to A13 Legacy SpringBoard session, iOS 18+ hvgl PingFangUI.ttc replaced with a rebuilt multi-face TTC, dedicated one-click log included in export, real per-target one-tap progress, faster shared-table checksums, compact glyph IDs for large fonts, fixed small-log export tail, iPad 9 font tool now runs kernel-only (no SpringBoard RemoteCall session) and skips remote process restart; WebKit respring reloads fonts. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA." || fail "release failed"
+  --title "Cyanide Font One-Click (${VERSION}) — iPad 9 中文字体识别与字体加载修复" \
+  --notes "Cyanide-terminus beta-11 (6b49e3a) + patches: custom fonts/auto-convert/fallback/size fit, all-Chinese UI, A13 24A446 KRW fix, one-tap log export, simplified one-tap title, iPad12,1/12,2 routed to A13 Legacy SpringBoard session, iOS 18+ hvgl PingFangUI.ttc replaced with a rebuilt multi-face TTC, dedicated one-click log included in export, real per-target one-tap progress, faster shared-table checksums, compact glyph IDs for large fonts, fixed small-log export tail, iPad 9 font tool now runs kernel-only (no SpringBoard RemoteCall session) and skips remote process restart; WebKit respring reloads fonts; v10 uses imported font names for single-font targets so CoreText/fontd does not ignore the merged font, fixes head checksum, accepts localized 蘋方 family name for Chinese target, adds CoreText load validation and respring-stall logging. Asset name is always Cyanide-FontOneClick.ipa. Unsigned IPA." || fail "release failed"
 echo "DONE $OUT"
 commit_log
