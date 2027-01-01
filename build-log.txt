@@ -5,8 +5,8 @@ Build version 17F113
 == fetch upstream ==
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 3812k    0 3812k    0     0  5460k      0 --:--:-- --:--:-- --:--:-- 5460k100 33.7M    0 33.7M    0     0  19.8M      0 --:--:--  0:00:01 --:--:-- 29.9M100 36.3M    0 36.3M    0     0  19.6M      0 --:--:--  0:00:01 --:--:-- 28.3M
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 83 36.3M   83 30.4M    0     0  28.3M      0  0:00:01  0:00:01 --:--:-- 28.3M100 36.3M  100 36.3M    0     0  22.8M      0  0:00:01  0:00:01 --:--:-- 11.5M
 == apply patches ==
 patched Cyanide/tweaks/font_overwrite.h
 patched Cyanide/tweaks/font_overwrite.m
@@ -16,15 +16,45 @@ patched Cyanide/tweaks/font_overwrite.h
 patched Cyanide/tweaks/font_overwrite.m
 patched Cyanide/LaraViewController.m
 v2 done
+fixed autoreleasing declarations
 == fonts ==
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      2      0  0:00:01 --:--:--  0:00:01     2
- 10 4603k   10  462k    0     0   318k      0  0:00:14  0:00:01  0:00:13  318k100 4603k  100 4603k    0     0  2960k      0  0:00:01  0:00:01 --:--:-- 38.8M
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      3      0 --:--:-- --:--:-- --:--:--     3100     2  100     2    0     0      3      0 --:--:-- --:--:-- --:--:--     3
+ 17 4603k   17  782k    0     0   548k      0  0:00:08  0:00:01  0:00:07  548k100 4603k  100 4603k    0     0  3026k      0  0:00:01  0:00:01 --:--:-- 39.6M
 1e9bb17c77d96bf0b141f2e53ba69c602cd5120230c158ea1c38779253b31d97  fonts/xiaoke-nailao.ttf
 == font merge tests ==
-src/Cyanide/tweaks/font_merge.m:834:27: error: assigning 'NSString *__strong *' to 'NSString *__autoreleasing *' changes retain/release properties of pointer
-  834 |     if (!noteOut) noteOut = &n;
-      |                           ^ ~~
-1 error generated.
-ERROR: fontmerge test compile
+error: externally-managed-environment
+
+× This environment is externally managed
+╰─> To install Python packages system-wide, try brew install
+    xyz, where xyz is the package you are trying to
+    install.
+    
+    If you wish to install a Python library that isn't in Homebrew,
+    use a virtual environment:
+    
+    python3 -m venv path/to/venv
+    source path/to/venv/bin/activate
+    python3 -m pip install xyz
+    
+    If you wish to install a Python application that isn't in Homebrew,
+    it may be easiest to use 'pipx install xyz', which will manage a
+    virtual environment for you. You can install pipx with
+    
+    brew install pipx
+    
+    You may restore the old behavior of pip by passing
+    the '--break-system-packages' flag to pip, or by adding
+    'break-system-packages = true' to your pip.conf file. The latter
+    will permanently disable this error.
+    
+    If you disable this error, we STRONGLY recommend that you additionally
+    pass the '--user' flag to pip, or set 'user = true' in your pip.conf
+    file. Failure to do this can result in a broken Homebrew installation.
+    
+    Read more about this behavior here: <https://peps.python.org/pep-0668/>
+
+note: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.
+hint: See PEP 668 for the detailed specification.
+ERROR: pip fonttools
