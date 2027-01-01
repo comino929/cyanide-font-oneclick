@@ -6,7 +6,7 @@ Build version 17F113
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 12827    0 12827    0     0  38079      0 --:--:-- --:--:-- --:--:-- 38079100 20.4M    0 20.4M    0     0  16.2M      0 --:--:--  0:00:01 --:--:-- 22.1M100 36.3M    0 36.3M    0     0  19.8M      0 --:--:--  0:00:01 --:--:-- 24.2M
+100 8210k    0 8210k    0     0  9840k      0 --:--:-- --:--:-- --:--:-- 9840k100 35.0M    0 35.0M    0     0  19.4M      0 --:--:--  0:00:01 --:--:-- 27.8M100 36.3M    0 36.3M    0     0  19.1M      0 --:--:--  0:00:01 --:--:-- 26.5M
 == apply patches ==
 patched Cyanide/tweaks/font_overwrite.h
 patched Cyanide/tweaks/font_overwrite.m
