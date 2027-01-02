@@ -20,5 +20,8 @@ jobs:
       - name: Wire v21 CI (Cyanide 2.0.14 port)
         run: python3 patch/port_v21.py
 
+      - name: Wire bilingual release notes
+        run: python3 patch/release_notes_v21.py
+
       - name: Build and release
         run: bash ci_build.sh
