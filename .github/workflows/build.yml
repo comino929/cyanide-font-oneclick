@@ -17,5 +17,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Wire v20 patch into CI
+        run: |
+          python3 - <<'PY'
+          p = 'ci_build.sh'
+          s = open(p).read()
+          anchor = 'python3 patch/apply_patch_v17.py src || fail "apply patch v17"\n'
+          line = 'python3 patch/apply_patch_v20.py src || fail "apply patch v20"\n'
+          assert anchor in s and 'apply_patch_v20.py' not in s
+          s = s.replace(anchor, anchor + line, 1)
+          open(p, 'w').write(s)
+          PY
+
       - name: Build and release
         run: bash ci_build.sh
