@@ -23,6 +23,9 @@ jobs:
       - name: Wire v22 CI (WQ Files-style cache cleaner)
         run: python3 patch/port_v22.py
 
+      - name: Wire v23 CI (iPad 9 respring crash fix)
+        run: python3 patch/port_v23.py
+
       - name: Wire bilingual release notes
         run: python3 patch/release_notes_v21.py
 
