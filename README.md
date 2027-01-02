@@ -4,15 +4,16 @@
 
 ## 原版是哪里
 
-- **基础项目**：[kolbicz/Cyanide-terminus](https://github.com/kolbicz/Cyanide-terminus)（Cyanide 2.0.13 / build 2000013）
-  - 本项目固定使用的上游提交：`6b49e3adb77658cd686d55f0d99272f6faa92cf7`
+- **基础项目**：[kolbicz/Cyanide-terminus](https://github.com/kolbicz/Cyanide-terminus)（Cyanide 2.0.14 / build 2000014，Beta 12）
+  - 本项目固定使用的上游提交：`0fa214eeda6a3bfe45324e26f2b358b38c8d9b06`
   - 它是由 [kolbicz/Cyanide](https://github.com/kolbicz/Cyanide) 迁移到 Terminus 后端的 Cyanide 2.0 版本，本身是一个面向 iOS 27.0–27.2.1 的开源 tweak runner / 系统定制工具箱，**原版不包含「导入任意字体并一键替换系统字体」功能**。
 - **内核利用 / 注入后端**：[Revealer-team/Terminus](https://github.com/Revealer-team/Terminus)
 - 本仓库只保存把原版改造成「字体一键替换版」的 CI 脚本、补丁和发布产物；原项目及上游代码版权归原作者所有，与官方无关。
+- **当前版本 v21**：已移植官方 Cyanide 2.0.14（Beta 12）更新（CC Toggles、Force 120 Hz、Clear Backgrounds、Landscape Lock、Circle Icons、Icon Layout Backup、更多机型/动态偏移支持、Duo 顺序会话与 #399 重连修复等），并保留本仓库全部字体一键替换定制功能。
 
 ## 构建方式与成品
 
-- 每次推送后，GitHub Actions（`.github/workflows/build.yml`）会下载上面固定的 Cyanide-terminus 上游源码，再依次应用 `patch/apply_patch*.py` 中的补丁，最后打包发布。
+- 每次推送后，GitHub Actions（`.github/workflows/build.yml`）会下载上面固定的 Cyanide-terminus 2.0.14 上游源码，再应用 `patch/port_v21.py` 接入的 v21 定制补丁（合并了此前 v1–v20 所有字体功能改动），最后打包发布。
 - 下载地址：Releases 的 [`font-oneclick-latest`](https://github.com/comino929/cyanide-font-oneclick/releases/tag/font-oneclick-latest)
   - `Cyanide-FontOneClick.ipa`：固定文件名，永久不带版本号
   - `SHA256.txt`：对应校验值
@@ -48,9 +49,9 @@
 
 - 增加 iPad 12,1（Wi‑Fi）/ iPad 12,2（蜂窝）的 A13 Legacy SpringBoard 会话路径，修复 iPad 9 上替换失败、弹窗卡在「连接到主屏幕」、重启后字体重置等问题。
 - 增加真正重启 SpringBoard 的流程（通过会话调用 `-[FBSystemService exitAndRelaunch:YES]`，替代只杀 Cyanide 的 WebKit overlay），并缩短重启延迟，解决只注销 Cyanide 不刷新系统字体的问题。
-- 继承原项目对 Terminus 的适配（A13 24A446 KRW 修复、RemoteCall / 持久化会话等）。
+- 继承并移植官方 2.0.14 对 Terminus 的适配（A13 24A446 KRW 修复、动态偏移支持、Duo 会话重连、RemoteCall 持久化会话等）。
 
-### 四、主屏图标文字与字体缓存修复（v20）
+### 四、主屏图标文字与字体缓存修复（v20 起）
 
 - iOS 26/27 主屏图标文字不是实时渲染的文字，而是 `SBHIconManager` 的 `SBIconLabelImageCache` 预渲染并落盘缓存的图片；只重启 SpringBoard 会一直复用旧图片。现在会在重启前通过 SpringBoard 会话调用 `removeAllObjects` 清空该缓存，让主屏图标文字按新字体重绘。
 - 修复 v19 曾结束 `fontservicesd` 反而让 iOS 重新加载原版 `PingFangUI.ttc`、中文全部回到原字体的问题；现在保留 `fontservicesd`，不再回退。
